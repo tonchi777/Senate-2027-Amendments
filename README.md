@@ -13,7 +13,8 @@ senator, which is the whole reason this record exists.
   4:54 p.m.
 - **Business:** HB 10858 (FY2027 GAB) on second reading; period of individual
   amendments opened 13:17, closed 16:29; bill approved on second reading the same
-  day.
+  day, and on third reading on 10 December, **16–1–1** (A.P. Cayetano against,
+  Imee Marcos abstained).
 - **Source video:** https://www.youtube.com/watch?v=J-8Eyf5XKNQ (4:54:40)
 - **Committee report amended:** CR 131 (Committee on Finance, 28 November 2026)
 
@@ -30,9 +31,18 @@ senator, which is the whole reason this record exists.
 | `amendments_by_senator.csv` | gross increases, reductions and net ask per senator |
 | `SENATE_S28_transcript_2026-12-07.md` / `.srt` | cleaned transcript, 621 timestamped segments |
 | `data/amendments_raw.jsonl` | the register before validation — every row carries the quote it rests on |
+| `data/project_attribution.csv` | the attempted join to the third-reading project annexes: 1,908 floor-inserted lines, **one** attributed |
+| `data/portraits.json` | portrait manifest — file, source file, author, licence, source URL |
 | `build_register.py` | validates every quote against the transcript, writes the CSVs |
 | `make_notes_appendix.py` | regenerates the per-senator tables at the foot of the notes |
 | `normalize_transcript.py` | idempotent ASR cleaning: senator and officer names, HGAB/GAB/DPWH/DOLE |
+| `tools/attribute_projects.py` | the join attempt (place + exact amount + same agency layer) |
+| `tools/fetch_portraits.py` | Wikimedia Commons fallback for portraits |
+| `tools/import_senate_portraits.py` | imports the official Senate portraits downloaded by hand |
+| `tools/site/senate_amendments.py` | builds the floor page: register, lump sums, insertions, cross-reference |
+| `tools/site/senators.py` | builds the roster and the 22 per-senator pages |
+| `tools/site/slugs.py` | senator URL slugs (surname-first, suffixes stripped) |
+| `tools/site/shell.html` | captured head/CSS from the FY2027 budget site, so pages cannot drift |
 
 ## The pipeline, as it was run
 
@@ -79,33 +89,107 @@ read the audio:
   build time. To add a row you must paste the words that were said.
 - **Amounts are as spoken**, kept in the original words (`amount_as_spoken`)
   beside a normalised peso figure. Where the ASR corrupted a figure the `note`
-  column says so and names the reading that repairs it.
+  column says so and names the reading that repairs it — Escudero's total comes
+  out as "1.8 million. 574 billion" for what his itemised lines make ₱1.8574B.
 - **Rollups are marked.** A senator's announced package total is excluded from the
   totals so the itemised lines beneath it are not counted twice.
 - **Levels are not increments.** Where a senator asked for a *level* (PhilHealth at
   ₱100B, zero-balance billing at ₱3B), the increment over the stated baseline is
   what enters the totals, and `build_register.py` names the baseline.
+- **No figure means no figure.** 249 rows carry an amount, 58 do not: 57
+  amendments read for the record, plus the single row kept for Estrada, whose
+  amendments were not entertained. Four senators never named a figure at all —
+  Sotto, Lapid, Go and Estrada.
 - **"Accepted" ≠ funded.** The committee's phrase for every member was "considered
   … subject to available fiscal space".
+
+## What the transcript cannot say: who got which project
+
+The Senate's third-reading annexes carry **1,908 project lines inserted at the
+floor stage, ₱70.66B gross**, with place, office and amount — and **no senator
+column**. `tools/attribute_projects.py` joins them to the register on the only
+evidence both carry: a place name from what the senator actually said, a project
+name containing that place, the same agency layer, and an amount that agrees **to
+the peso**. Run over all 249 amount-bearing rows it attributes **one**:
+
+> Erwin Tulfo — ₱80M — Santa Maria, Bulacan General Hospital, an HFEP line printed
+> as "St a. Maria Bulacan General Hospit al" at exactly ₱80,000,000.
+
+That is the whole harvest, and the reasons are structural: senators read programme
+amounts ("₱1.9 billion for various infrastructure projects"), the annexes cover
+only five layers (DPWH, FMR, HFEP, NIA, DepEd), 19% of DPWH's floor insertions are
+lodged under NCR because anything ₱50M and up sits with Central Office, ₱80M is a
+repeated line size, and the annex names are OCR-damaged. The Finance chair also
+read a **DPWH letter of 29 November 2026, signed by Secretary Giovanni Lopez,
+proposing ₱44.151B of agency-initiated projects** — at this stage the proposal is
+the agency's and the senator sponsors a package, not a road.
+
+## The infrastructure lump sums
+
+Eleven figures were read aloud as lump sums over programmes, totalling **₱11.07B**
+(₱10.92B of it DPWH) — Gatchalian ₱250M/₱2.6B/₱280M plus ₱150M for the Kalayaan
+Island Group, Escudero ₱980M, Imee Marcos ₱2.606B, Raffy Tulfo ₱900M/₱1B/₱400M by
+region, Ejercito ₱1.9B from LGU requests, A.P. Cayetano ₱1.8M as read. Six more
+senators put infrastructure amendments in with **no figure at all**. The floor page
+lists them all with the verbatim words and a link to that second of the livestream.
+
+## Portraits
+
+The Senate's own site (`senate.gov.ph`, `web.` and `legacy.`) returns **403 to any
+automated request** — from curl with a browser user agent and from a real browser
+session. The official photographs are therefore obtained in one of two ways:
+
+1. **Manual download** from the Senate site in a normal browser, then
+   `tools/import_senate_portraits.py --src ~/Downloads`. This is the path the
+   published pages use: 22 portraits, credited "Senate of the Philippines ·
+   Official portrait · via senate.gov.ph".
+2. **Wikimedia Commons**, via `tools/fetch_portraits.py`, which records the Commons
+   file, licence and author per image. Used when a manual download is not
+   available; the published set no longer depends on it.
+
+Portrait files live with the site (`public/budget-2027/senators/img/<slug>.jpg`,
+400px wide), not in this repo — only the manifest is committed, so the images can be
+re-imported and re-credited at any time.
 
 ## Publishing
 
 ```
+# floor page (register, lump sums, insertions, cross-reference)
 python3 tools/site/senate_amendments.py \
   --out ~/Github/LagingPasulong/public/budget-2027/senate-amendments-2026.html
+
+# the roster and the 22 senator pages
+python3 tools/site/senators.py \
+  --out ~/Github/LagingPasulong/public/budget-2027/senators
+
+# data downloads
 cp amendments.csv ~/Github/LagingPasulong/public/budget-2027/data/senate_amendments_s28.csv
 cp amendments_by_senator.csv ~/Github/LagingPasulong/public/budget-2027/data/senate_amendments_s28_by_senator.csv
+cp data/project_attribution.csv ~/Github/LagingPasulong/public/budget-2027/data/senate_floor_project_attribution.csv
+
+# sitemap (lives in the website repo; run after any page is added or removed)
+cd ~/Github/LagingPasulong && python3 tools/build_sitemap.py
 ```
 
-The page takes its head and CSS from `tools/site/shell.html`, a captured copy of the FY2027
-budget site's stylesheet, so it does not drift from the other pages. It cross-references
-`budget-2027-ocr/Comparison/nep_house_senate_2027_departments.csv` (the General Summary of
-Committee Report 131) when that file is present; without it the cross-reference table is
-simply left out.
+The pages take their head and CSS from `tools/site/shell.html`, a captured copy of
+the FY2027 budget site's stylesheet, so they cannot drift from the rest of the site.
+`senate_amendments.py` cross-references
+`budget-2027-ocr/Comparison/nep_house_senate_2027_departments.csv` (the General
+Summary of Committee Report 131) when that file is present; without it the
+cross-reference table is simply left out.
 
-**It is live at** https://laging.pasulong.cc/budget-2027/senate-amendments-2026.html, linked
-from the Senate landing page, the hub's "Start here", and the methods page — where it is
-named as the one page whose figures are *as spoken* rather than read from a printed total.
+Every page adds its own `og:title`, `og:description`, `og:image` and
+`twitter:card`, so a link posted to social media renders the senator's portrait and
+name rather than a bare URL.
+
+**Live at**
+- https://laging.pasulong.cc/budget-2027/senate-amendments-2026.html — the floor
+- https://laging.pasulong.cc/budget-2027/senators/ — the roster
+- https://laging.pasulong.cc/budget-2027/senators/<surname>-<given>.html — one per senator
+
+linked from the Senate landing page, the hub, the methods page — where this is named
+as the one page whose figures are *as spoken* rather than read from a printed total —
+and from the sitemap.
 
 ## Next
 
@@ -113,13 +197,12 @@ named as the one page whose figures are *as spoken* rather than read from a prin
    floor to publish every amendment organised by senator, linked to the DPWH, DA,
    NIA and DepEd documents, and the Finance chair said the committee report itself
    was already on the **Senate Budget Transparency Portal**. That upload is the
-   authoritative source for the 57 rows that carry no amount and for the figures
-   the ASR mangles. As of 10 December the Senate had not yet published its final
-   approved version.
+   authoritative source for the 57 rows that carry no amount, for the figures the
+   ASR mangles, and for the project-level attribution this repo cannot make.
 2. **The Senate Journal for Session No. 28**, which will carry the motions and the
    votes as text.
-3. **Join to `budget-2027-ocr`** — `Comparison/senate_cr131_*` holds the CR 131
-   baseline these amendments were filed against, so a row here can be expressed as
-   "CR 131 + this senator's amendment".
-4. **Third reading (10 December 2026)** and the Bicam report, which decide how much
-   of this survived.
+3. **The Bicameral Conference Committee report**, which decides how much of this
+   survived; `budget-2027-ocr` has the OCR path for it.
+4. **Two senators without pages.** Ronald dela Rosa and Rodante Marcoleta filed no
+   amendment, so they have no page in a register built from the floor record. Their
+   portraits are already downloaded if pages are wanted for them.
