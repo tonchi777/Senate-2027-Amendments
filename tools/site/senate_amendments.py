@@ -19,6 +19,8 @@ DEFAULT_DEPTS = os.path.expanduser(
     "~/Github/budget-2027-ocr/Comparison/nep_house_senate_2027_departments.csv")
 DEFAULT_THIRD = os.path.expanduser(
     "~/Github/LagingPasulong/public/budget-2027/data/senate_3rd_vs_cr131_lines.csv")
+DEFAULT_ORIGINS = os.path.expanduser(
+    "~/Github/LagingPasulong/public/budget-2027/data/senate_3rd_project_origins.csv")
 
 TITLE = "The Senate's 307 floor amendments, tied to the senator who proposed each one"
 DESC = ("Every individual amendment to the FY2027 budget read into the record on 7 December 2026, "
@@ -94,17 +96,37 @@ def load_third(path):
     return out
 
 
+def load_origins(path):
+    """Project lines of the Senate third-reading version, with the stage that put
+    them there. The documents name the projects but never the senator."""
+    if not os.path.exists(path):
+        return []
+    out = []
+    for r in csv.DictReader(open(path, encoding="utf-8")):
+        if r["LAYER"] != "DPWH" or r["STAGE"] != "floor":
+            continue
+        try:
+            amt = int(float(r["SENATE"]))
+        except (TypeError, ValueError):
+            amt = 0
+        out.append({"region": r["REGION"], "office": r["OFFICE"], "project": r["PROJECT"],
+                    "amount": amt})
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="senate-amendments-2026.html")
     ap.add_argument("--depts", default=DEFAULT_DEPTS)
     ap.add_argument("--third", default=DEFAULT_THIRD)
+    ap.add_argument("--origins", default=DEFAULT_ORIGINS)
     a = ap.parse_args()
 
     rows = load_rows()
     summ = load_summary()
     depts = load_depts(a.depts)
     third = load_third(a.third)
+    origins = load_origins(a.origins)
 
     gross_inc = sum(int(s["gross_increase_php"]) for s in summ)
     gross_cut = sum(int(s["gross_cut_php"]) for s in summ)
@@ -151,7 +173,7 @@ def main():
         amt = ask["amount_php"] if ask else 0
         if fl_delta is not None and amt:
             share = abs(fl_delta) / abs(amt)
-            read += f" ({share:.0%} of the ask)" if 0.2 <= share <= 5 else ""
+            read += f" ({share:.0%} of the ask)" if 0.2 <= share <= 1.5 else ""
         label = crk or flk or "—"
         xrows.append(
             f'<tr><th scope="row">{html.escape(sen)}</th>'
@@ -160,6 +182,21 @@ def main():
             f'<td class="n {"pos" if (cr_delta or 0) > 0 else "neg"}">{peso(cr_delta) if cr_delta else "—"}</td>'
             f'<td class="n {"pos" if (fl_delta or 0) > 0 else "neg"}">{peso(fl_delta) if fl_delta else "—"}</td>'
             f'<td>{html.escape(read)}</td></tr>')
+
+    # the insertions the documents show, against the amounts the floor read out
+    import collections as _c
+    by_region = _c.defaultdict(lambda: [0, 0])
+    for p in origins:
+        by_region[p["region"]][0] += 1
+        by_region[p["region"]][1] += p["amount"]
+    ins_total = sum(v[1] for v in by_region.values())
+    ins_rows = sum(v[0] for v in by_region.values())
+    dpwh_asked = sum(int(r["amount_php"] or 0) for r in rows
+                     if "DPWH" in r["agency"] and "increase" in r["action"])
+    top = sorted(by_region.items(), key=lambda kv: -kv[1][1])[:6]
+    toprows = "".join(
+        f'<tr><th scope="row">{html.escape(k)}</th><td class="n">{v[0]:,}</td>'
+        f'<td class="n">{peso(v[1])}</td></tr>' for k, v in top)
 
     def dpwh_net():
         crk = next((k for k in depts if "PUBLIC WORKS" in k), None)
@@ -259,6 +296,34 @@ PhilHealth and hospital additions were larger than the MAIFIP reduction taken ou
 <b>DepEd <span class="pos">{peso(fl_of("DEPARTMENT OF EDUCATION"))}</span></b> — the education asks
 that did land.</li>
 </ul>
+
+<h2 id="insertions">The projects are in the documents; the names are in the transcript</h2>
+<p>No senator read a project list on the floor. What was read were programme amounts — “2.6 billion
+under the Convergence and Special Support Program”, “1.9 billion for various infrastructure projects”,
+“980 million for various infrastructure projects” — and the lists went to the Finance Committee on
+paper. That is why this register can say a senator asked for ₱1.9B of DPWH work and cannot say which
+roads.</p>
+<p>The Senate's own third-reading annexes do carry the projects. <b>{ins_rows:,} DPWH project lines were
+inserted at the floor stage, {peso(ins_total)} gross</b> — more than the {peso(fl_of("PUBLIC WORKS"))}
+the department's total moved, because the floor also struck and realigned lines inside it. But those
+documents have no senator column: they say what was inserted, never who asked. The two halves are
+complementary, and neither is sufficient alone.</p>
+<table class="t">
+<thead><tr><th>Region</th><th class="n">Lines inserted at the floor</th><th class="n">Gross</th></tr></thead>
+<tbody>{toprows}</tbody></table>
+<p class="caveat">Regional totals from <code>senate_3rd_project_origins.csv</code>, the third-reading
+annexes read project by project. NCR holds {peso(dict(by_region).get("National Capital Region", [0, 0])[1])}
+of the {peso(ins_total)} in {dict(by_region).get("National Capital Region", [0, 0])[0]} lines, because DPWH
+lodges any project of ₱50M and above with the Central Office and lists it under NCR — which is the same
+reason the House insertions defeated a district-by-district reading. Senator Tulfo's three named amounts
+are the closest thing to a check here: he asked for ₱900M in Region 2, ₱1B in Region IV-A and ₱400M in
+Region 1, and the annexes carry {peso(dict(by_region).get("Region II", [0, 0])[1])},
+{peso(dict(by_region).get("Region IV-A", [0, 0])[1])} and
+{peso(dict(by_region).get("Region I", [0, 0])[1])} of floor insertions there — right order of
+magnitude, but shared with every other senator who filed for the same provinces.</p>
+<p><a href="/budget-2027/who-inserted-what.html">Find any project and who inserted it</a> does the
+project-level reading; this register does the naming. Joining them is possible by place and amount, as
+the House Locator does, but it is inference and is not attempted here.</p>
 
 <h2 id="senators">By senator</h2>
 <p class="sub">Click a name to filter the register below. Amounts exclude each senator's announced
