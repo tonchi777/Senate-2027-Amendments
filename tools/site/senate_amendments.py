@@ -551,9 +551,19 @@ const ROWS = {json.dumps(js_rows, ensure_ascii=False)};
 const body = document.getElementById('regbody');
 const q = document.getElementById('q');
 const count = document.getElementById('count');
+const VIDEO = {json.dumps(VIDEO)};
+function yt(t){{
+  const p = String(t).split(':').map(Number);
+  if (p.length !== 3 || p.some(isNaN)) return '';
+  return VIDEO + '&t=' + (p[0]*3600 + p[1]*60 + p[2]) + 's';
+}}
+function when(t){{
+  const u = yt(t);
+  return u ? `<a href="${{u}}" target="_blank" rel="noopener" title="Open the livestream at ${{esc(t)}}">${{esc(t)}}</a>` : esc(t);
+}}
 function esc(s){{return String(s).replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]));}}
 function render(list){{
-  body.innerHTML = list.map(r=>`<tr title="${{esc(r.q)}}"><td class="nw">${{esc(r.t)}}</td><td>${{esc(r.s)}}</td>
+  body.innerHTML = list.map(r=>`<tr title="${{esc(r.q)}}"><td class="nw">${{when(r.t)}}</td><td>${{esc(r.s)}}</td>
     <td>${{esc(r.a)}}</td><td>${{esc(r.i)}}</td><td>${{esc(r.k)}}</td><td class="n">${{esc(r.m)}}</td>
     <td class="mut">${{esc(r.d)}}</td></tr>`).join('');
   count.textContent = list.length + ' of ' + ROWS.length + ' amendments' + (q.value ? ' matching “' + q.value + '”' : '');
