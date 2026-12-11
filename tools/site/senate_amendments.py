@@ -13,6 +13,10 @@ import csv
 import html
 import json
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from slugs import slug  # noqa: E402
 
 BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DEFAULT_DEPTS = os.path.expanduser(
@@ -251,16 +255,29 @@ floor insertions, which is why neither appears in the ₱{lump_dpwh/1e9:.2f}B of
         "d": r["disposition"], "q": r["quote"],
     } for r in rows]
 
-    # per-senator summary, sorted by gross ask
+    # per-senator roster: every senator who spoke, linking to their own page
+    DASH, ARROW = "\u2014", "\u2193"
+    smap = {s["senator"]: s for s in summ}
+    counts = {}
+    for r in rows:
+        counts[r["senator"]] = counts.get(r["senator"], 0) + 1
     srows = []
-    for s in summ:
+    for name in sorted(counts, key=lambda n: -int(smap.get(n, {}).get("net_php") or 0)):
+        s = smap.get(name)
+        inc = int(s["gross_increase_php"]) if s else 0
+        cut = int(s["gross_cut_php"]) if s else 0
+        net_v = inc - cut
+        i_txt = peso(inc) if inc else DASH
+        c_txt = peso(cut) if cut else DASH
+        n_txt = peso(net_v) if (inc or cut) else DASH
         srows.append(
-            f'<tr><th scope="row"><a href="#reg" data-find="{html.escape(s["senator"], True)}">'
-            f'{html.escape(s["senator"])}</a></th>'
-            f'<td class="n">{s["amounted_items"]}</td>'
-            f'<td class="n pos">{peso(s["gross_increase_php"])}</td>'
-            f'<td class="n neg">{peso(s["gross_cut_php"])}</td>'
-            f'<td class="n">{peso(s["net_php"])}</td></tr>')
+            f'<tr><th scope="row"><a href="senators/{slug(name)}.html">{html.escape(name)}</a></th>'
+            f'<td class="n">{counts[name]}</td>'
+            f'<td class="n pos">{i_txt}</td>'
+            f'<td class="n neg">{c_txt}</td>'
+            f'<td class="n">{n_txt}</td>'
+            f'<td class="n"><a href="#reg" data-find="{html.escape(name, True)}" '
+            f'title="Filter the register below to this senator">{ARROW}</a></td></tr>')
 
     # cross-reference table: the ask, what CR 131 had done, and what the floor did
     xrows = []
@@ -459,11 +476,12 @@ project list. <a href="/budget-2027/who-inserted-what.html">Find any project and
 still does the project-level reading from the documents.</p>
 
 <h2 id="senators">By senator</h2>
-<p class="sub">Click a name to filter the register below. Amounts exclude each senator's announced
-package total, so the itemised lines are not counted twice.</p>
+<p class="sub">Each name opens that senator's own page — every amendment, the verbatim words, and a link
+to the moment on the livestream. The arrow in the last column filters the register below instead.
+Amounts exclude each senator's announced package total, so itemised lines are not counted twice.</p>
 <table class="t">
-<thead><tr><th>Senator</th><th class="n">Items with an amount</th><th class="n">Increases</th>
-<th class="n">Reductions</th><th class="n">Net ask</th></tr></thead>
+<thead><tr><th>Senator</th><th class="n">Amendments</th><th class="n">Increases</th>
+<th class="n">Reductions</th><th class="n">Net ask</th><th class="n">Filter</th></tr></thead>
 <tbody>{''.join(srows)}</tbody></table>
 <p class="caveat">57 further rows carry no amount: packages submitted in writing and read for the
 record, and senators who named agencies without naming figures.</p>
@@ -507,6 +525,7 @@ this was built.</li>
 <ul class="data">
 <li><a href="/budget-2027/data/senate_amendments_s28.csv">The register (307 rows, CSV)</a> — quote, timestamp and transcript block for every row</li>
 <li><a href="/budget-2027/data/senate_amendments_s28_by_senator.csv">By senator (CSV)</a></li>
+<li><a href="/budget-2027/senators/">Every senator, page by page</a> — 22 pages, one per senator</li>
 <li><a href="/budget-2027/data/senate_floor_project_attribution.csv">The attempted project join (CSV)</a> — 1,908 floor lines, one attributed</li>
 <li><a href="/budget-2027/what-the-senate-did.html">What the Senate did, in brief</a> — the third-reading version this register was checked against</li>
 <li><a href="/budget-2027/who-inserted-what.html">Find any project and who inserted it</a></li>
