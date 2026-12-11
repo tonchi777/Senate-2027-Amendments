@@ -1,0 +1,2258 @@
+{
+ "floor_lines": 1908,
+ "floor_php": 70664137540,
+ "attributed_lines": 1,
+ "attributed_php": 80000000,
+ "rows": [
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "National government subsidy (to 100B)",
+   "amount": 100000000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Total proposed reductions from HB 10858",
+   "amount": 70296000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Protective Services / AICS",
+   "amount": 25140000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Financial Assistance to LGUs (FALGU)",
+   "amount": 20000000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Pia Cayetano",
+   "item": "Subsidy with earmarking (accepted by the committee)",
+   "amount": 19800000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "TUPAD",
+   "amount": 8880000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Sherwin \"Win\" Gatchalian",
+   "item": "295 flagged projects removed from the Committee Report",
+   "amount": 8800000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Bataan\u2013Cavite Interlink Bridge (restore)",
+   "amount": 8000000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Education package, total",
+   "amount": 7710000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Sherwin \"Win\" Gatchalian",
+   "item": "Corporate operating budget (restore)",
+   "amount": 7100000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Lump-sum and duplicate appropriations",
+   "amount": 6750000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Bam Aquino",
+   "item": "Financial assistance (IP community, Cabadbaran water systems)",
+   "amount": 6500000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Growth Equity Fund",
+   "amount": 6300000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Medical Assistance Program (MAIFIP)",
+   "amount": 6200000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Laguna Lakeshore Road Network Project Phase 1 (restore)",
+   "amount": 6000000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Davao Public Transport Modernization Project (restore)",
+   "amount": 5100000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "AFP Modernization Program",
+   "amount": 5000000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Joel Villanueva",
+   "item": "Tertiary Education Subsidy",
+   "amount": 4204951000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Zero-balance billing for LGU hospitals",
+   "amount": 3000000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "New Cebu International Container Port Project (restore)",
+   "amount": 3000000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Pia Cayetano",
+   "item": "Regulatory enforcement and systems loss",
+   "amount": 3000000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Imee Marcos",
+   "item": "Various infrastructure projects",
+   "amount": 2606000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Sherwin \"Win\" Gatchalian",
+   "item": "Convergence and Special Support Program",
+   "amount": 2600000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Health promotion (restore to 2.54B)",
+   "amount": 2540000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "JV Ejercito",
+   "item": "School-based feeding program, additional (total to 24.66B)",
+   "amount": 2230000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "40,000 laptops for teachers",
+   "amount": 2000000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Seal of Good Local Governance incentive fund",
+   "amount": 2000000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "JV Ejercito",
+   "item": "Various infrastructure projects from LGU requests",
+   "amount": 1900000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Chiz Escudero",
+   "item": "Total of Senator Escudero's amendments",
+   "amount": 1857400000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Tulong Dunong realigned to Tertiary Education Subsidy",
+   "amount": 1766390000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Tulong Dunong Program (deletion)",
+   "amount": 1766000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Kiko Pangilinan",
+   "item": "DA, BFAR and Bureau of Soils and Water Management",
+   "amount": 1500000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Land Acquisition and Distribution Program",
+   "amount": 1400000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Summer program (EDCOM 2 remediation)",
+   "amount": 1250000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Joel Villanueva",
+   "item": "Realign TWSP to UAQTE",
+   "amount": 1206000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Pia Cayetano",
+   "item": "Health package: behavioral pediatrics, vaccination teams, research office",
+   "amount": 1190000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Joel Villanueva",
+   "item": "Merit scholarships",
+   "amount": 1157000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "69 last-mile schools",
+   "amount": 1040000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Honoraria for teaching overload",
+   "amount": 1000000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Overtime pay for teachers",
+   "amount": 1000000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Land tenure security program",
+   "amount": 1000000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Generation of Community-Based Statistics (restore GAB cut)",
+   "amount": 1000000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Raffy Tulfo",
+   "item": "Region IV-A infrastructure",
+   "amount": 1000000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Chiz Escudero",
+   "item": "Various infrastructure projects",
+   "amount": 980000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Bam Aquino",
+   "item": "Facilities and buildings, 25 SUCs",
+   "amount": 967000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Training for Work Scholarship Program (TWSP)",
+   "amount": 966700000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Raffy Tulfo",
+   "item": "Region 2 roadworks and agricultural infrastructure",
+   "amount": 900000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Kiko Pangilinan",
+   "item": "DOH and PhilHealth",
+   "amount": 777360100,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Pia Cayetano",
+   "item": "Athletes' dorm, grassroots and elite sports, SEA Games hosting",
+   "amount": 750000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "COA Information Systems Strategic Plan, first year",
+   "amount": 739091000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "JV Ejercito",
+   "item": "LTMS, LTO and LTFRB activities",
+   "amount": 710815000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Kiko Pangilinan",
+   "item": "Bureau of Fisheries and Aquatic Resources",
+   "amount": 700000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "JV Ejercito",
+   "item": "UP programs, including PGH clinical services (500M)",
+   "amount": 691000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Emergency 911 Programme",
+   "amount": 600000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Loren Legarda",
+   "item": "Education sector",
+   "amount": 557000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Dry docking, repair and upgrading of seven BFAR vessels",
+   "amount": 550000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Alan Peter Cayetano",
+   "item": "Social welfare and development",
+   "amount": 550000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Tertiary Education Subsidy, additional",
+   "amount": 533610000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Personnel, operations and facilities",
+   "amount": 501654000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Basic Education Facilities \u2014 50 Inclusive Learning Resource Centers",
+   "amount": 500000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "ICT and vessel monitoring system",
+   "amount": 500000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Joel Villanueva",
+   "item": "Additional tertiary education subsidy / UAQTE",
+   "amount": 500000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Kiko Pangilinan",
+   "item": "Capacitating local governments for El Ni\u00f1o",
+   "amount": 500000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Alan Peter Cayetano",
+   "item": "Labor and employment",
+   "amount": 500000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "JV Ejercito",
+   "item": "AFP projects and Office of Civil Defense projects",
+   "amount": 489200000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "13 frontline police station buildings",
+   "amount": 478295000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Special Training for Employment Program (STEP)",
+   "amount": 469300000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Sherwin \"Win\" Gatchalian",
+   "item": "Operations",
+   "amount": 463600000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Antiretroviral medicines",
+   "amount": 415560000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Raffy Tulfo",
+   "item": "Region I infrastructure",
+   "amount": 400000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "JV Ejercito",
+   "item": "Health Facilities Enhancement Program (list of hospitals)",
+   "amount": 397690000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Kabuhayan sa Pagbangon at Ginhawa",
+   "amount": 380000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Pia Cayetano",
+   "item": "Social services package",
+   "amount": 362210000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "JV Ejercito",
+   "item": "North Coast Station System and floating assets",
+   "amount": 358886000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Sherwin \"Win\" Gatchalian",
+   "item": "NCR Field Office Development Project, Phase 2",
+   "amount": 350000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Kiko Pangilinan",
+   "item": "Scholarship programs",
+   "amount": 350000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Alan Peter Cayetano",
+   "item": "Local Government Support Fund",
+   "amount": 350000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Loren Legarda",
+   "item": "Health",
+   "amount": 330000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Chiz Escudero",
+   "item": "Mindanao Development Authority",
+   "amount": 322400000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Special Needs Education \u2014 Child Find System",
+   "amount": 300000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Sherwin \"Win\" Gatchalian",
+   "item": "Regional office, Negros Island Region",
+   "amount": 300000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Chiz Escudero",
+   "item": "Financial assistance, Province of Sorsogon",
+   "amount": 300000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Kiko Pangilinan",
+   "item": "Department of Agrarian Reform",
+   "amount": 300000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Erwin Tulfo",
+   "item": "Lake water impounding area, Santa Rita, Cabiao, Nueva Ecija",
+   "amount": 300000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Joel Villanueva",
+   "item": "Additional appropriation, package",
+   "amount": 290705000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Sherwin \"Win\" Gatchalian",
+   "item": "Flood Management Program",
+   "amount": 280000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Sherwin \"Win\" Gatchalian",
+   "item": "Counterterrorism Center",
+   "amount": 250000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Sherwin \"Win\" Gatchalian",
+   "item": "Network Development Program",
+   "amount": 250000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Pia Cayetano",
+   "item": "Carrying capacity of medical SUCs",
+   "amount": 245000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Second year of the PIDS building",
+   "amount": 237500000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Graduate School of Public Management and academic programs",
+   "amount": 200000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Strengthening of peace and order councils",
+   "amount": 200000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Migz Zubiri",
+   "item": "NMMC Trauma and Medical Specialty Center, Cagayan de Oro",
+   "amount": 200000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Migz Zubiri",
+   "item": "Hosting, Southeast Asian Plus Youth Games",
+   "amount": 200000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Robin Padilla",
+   "item": "Production Incentive Program",
+   "amount": 200000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Alan Peter Cayetano",
+   "item": "Health",
+   "amount": 200000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Risa Hontiveros",
+   "item": "PUP, Bicol University, USTP Claveria",
+   "amount": 198000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "PNPA Academics Building 3",
+   "amount": 190000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "DepEd School Sports Program",
+   "amount": 183700000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Bam Aquino",
+   "item": "TWSP and UAQTE scholarships",
+   "amount": 180000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Alan Peter Cayetano",
+   "item": "Education sector",
+   "amount": 180000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Education futures, innovation and artificial intelligence",
+   "amount": 179000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Joel Villanueva",
+   "item": "Emergency repatriation, 24/7 operation, shelters",
+   "amount": 175000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Improvement and acquisition of school sites",
+   "amount": 162270000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Pia Cayetano",
+   "item": "Rare disease diagnosis, simulation lab, student athletes, Los Ba\u00f1os crop protection",
+   "amount": 161860000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "JV Ejercito",
+   "item": "Total of the DA package read for the chair",
+   "amount": 155842000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Sherwin \"Win\" Gatchalian",
+   "item": "Critical infrastructure, Kalayaan Island Group, Palawan",
+   "amount": 150000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Sherwin \"Win\" Gatchalian",
+   "item": "MOOE augmentation",
+   "amount": 150000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Migz Zubiri",
+   "item": "Bukidnon Provincial Hospital, Maramag \u2014 upgrading and bed capacity",
+   "amount": 150000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Joel Villanueva",
+   "item": "Speech-language pathology and occupational therapy degrees (from HEDF)",
+   "amount": 150000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Erwin Tulfo",
+   "item": "Home for the elderly, Argao, Cebu",
+   "amount": 150000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Loren Legarda",
+   "item": "Labor and employment",
+   "amount": 150000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "JV Ejercito",
+   "item": "Realign New Cebu International Container Port funds to the NCR Busway",
+   "amount": 150000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Establishment and operation of veterans' hospices",
+   "amount": 149457612,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Duplicate appropriations",
+   "amount": 127500000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Risa Hontiveros",
+   "item": "Classrooms, Batangas City and Alaminos, Laguna",
+   "amount": 123500000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Digitalization, ICT, logistics and HR (package)",
+   "amount": 122799000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "UP Lingap Scholar Program",
+   "amount": 118320000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Bam Aquino",
+   "item": "Computerization, basic life support, Philippine High School for the Arts",
+   "amount": 115000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Robin Padilla",
+   "item": "General administration and support, 114 SUCs (1M each)",
+   "amount": 114000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Migz Zubiri",
+   "item": "Livelihood and development programs",
+   "amount": 110000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Camille Villar",
+   "item": "Additional funding (agency not named in the reading)",
+   "amount": 110000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Migz Zubiri",
+   "item": "Facilities and academic programs",
+   "amount": 107000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Kiko Pangilinan",
+   "item": "State universities and colleges",
+   "amount": 105325000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Textbooks and instructional materials (learners with disabilities)",
+   "amount": 100000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "6 National Centers of Excellence in Public Research and Innovation",
+   "amount": 100000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "BAGANI Rising Leaders Development Program",
+   "amount": 100000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Migz Zubiri",
+   "item": "Facilities and academic programs",
+   "amount": 100000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Migz Zubiri",
+   "item": "Academic buildings and facilities",
+   "amount": 100000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Bam Aquino",
+   "item": "Related learning experience, allied health sciences",
+   "amount": 100000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Joel Villanueva",
+   "item": "New migrant workers' offices",
+   "amount": 100000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Joel Villanueva",
+   "item": "National Centers for Education Policy, Research and Innovation (from HEDF)",
+   "amount": 100000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Mark Villar",
+   "item": "SUC academic buildings",
+   "amount": 100000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Chiz Escudero",
+   "item": "MAIFIP",
+   "amount": 100000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Chiz Escudero",
+   "item": "AICS",
+   "amount": 100000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Imee Marcos",
+   "item": "Young Farmers Challenge Fund",
+   "amount": 100000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Loren Legarda",
+   "item": "Additional funding for cultural agencies (agriculture)",
+   "amount": 100000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Bam Aquino",
+   "item": "Sustainable Livelihood Program and support programs",
+   "amount": 99000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "JV Ejercito",
+   "item": "Sports Development Program",
+   "amount": 85000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Pia Cayetano",
+   "item": "Allied health programs and RLE requirements",
+   "amount": 83960000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "JV Ejercito",
+   "item": "DA: National Urban and Peri-Urban Agriculture, small water impounding, project study",
+   "amount": 80842000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Robin Padilla",
+   "item": "RISE for Ancestral Domain",
+   "amount": 80000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Robin Padilla",
+   "item": "BRIDGE (indigenous development and empowerment)",
+   "amount": 80000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Erwin Tulfo",
+   "item": "Santa Maria, Bulacan General Hospital",
+   "amount": 80000000,
+   "method": "single",
+   "basis": "Bulacan",
+   "lines": 1,
+   "matched_php": 80000000
+  },
+  {
+   "senator": "Erwin Tulfo",
+   "item": "Farm-to-market road, Tarragona, Davao Oriental",
+   "amount": 80000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Erwin Tulfo",
+   "item": "Women and Children Crisis Center, Alabang, Muntinlupa",
+   "amount": 80000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "JV Ejercito",
+   "item": "Tourism programs",
+   "amount": 77000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "HIV self-testing kits",
+   "amount": 75440000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Imee Marcos",
+   "item": "Young Creatives Challenge Program",
+   "amount": 75000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "JV Ejercito",
+   "item": "National Fisheries Program",
+   "amount": 75000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Joel Villanueva",
+   "item": "Building and equipment upgrades",
+   "amount": 74757000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Sherwin \"Win\" Gatchalian",
+   "item": "Operations",
+   "amount": 72500000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Rental of a safer, better equipped facility",
+   "amount": 70000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Information Systems Strategic Plan",
+   "amount": 65352333,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Bam Aquino",
+   "item": "Project Global PMA",
+   "amount": 60000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "JV Ejercito",
+   "item": "Institutional support",
+   "amount": 60000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "JV Ejercito",
+   "item": "Youth development activities",
+   "amount": 57000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Robin Padilla",
+   "item": "Awards, recognition and Oscars incentives",
+   "amount": 56000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "JV Ejercito",
+   "item": "Cadastral surveys, air and water quality monitoring, e-waste",
+   "amount": 55312000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Sherwin \"Win\" Gatchalian",
+   "item": "Veterans Hospice",
+   "amount": 54500000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Robin Padilla",
+   "item": "Film Heritage Preservation Program",
+   "amount": 54000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Joel Villanueva",
+   "item": "Office leasing",
+   "amount": 53624000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Joel Villanueva",
+   "item": "Administrative support (restore)",
+   "amount": 52324000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Balete Pass National Military Shrine",
+   "amount": 50000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Sherwin \"Win\" Gatchalian",
+   "item": "Philippine Embassy in the United States",
+   "amount": 50000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Bam Aquino",
+   "item": "Equipment for athletes",
+   "amount": 50000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Robin Padilla",
+   "item": "Project Bagwis \u2014 ancestral land identification",
+   "amount": 50000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Robin Padilla",
+   "item": "Muslim cultural centers, heritage, holidays and festivities",
+   "amount": 50000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Robin Padilla",
+   "item": "Financial assistance to cooperatives (including halal and Muslim co-ops)",
+   "amount": 50000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Camille Villar",
+   "item": "Livelihood and employment programs",
+   "amount": 50000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Camille Villar",
+   "item": "Technical-vocational skills training",
+   "amount": 50000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Kiko Pangilinan",
+   "item": "Bahay Pag-asa, Del Carmen, Siargao Island",
+   "amount": 50000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Imee Marcos",
+   "item": "Kadiwa ni Ani at Kita",
+   "amount": 50000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Imee Marcos",
+   "item": "Acquisition of fire trucks",
+   "amount": 50000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Imee Marcos",
+   "item": "Training for Work Scholarship Program",
+   "amount": 50000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Imee Marcos",
+   "item": "Financial assistance to micro and small cooperatives",
+   "amount": 50000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "JV Ejercito",
+   "item": "Institutional support",
+   "amount": 50000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "JV Ejercito",
+   "item": "MSU General Santos Oval",
+   "amount": 50000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "JV Ejercito",
+   "item": "Purchase of passport booklets",
+   "amount": 50000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "JV Ejercito",
+   "item": "Confidential fund",
+   "amount": 50000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Risa Hontiveros",
+   "item": "NSAs: women's football and track and field MOOE",
+   "amount": 45000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Loren Legarda",
+   "item": "Environment",
+   "amount": 45000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Citizen Participatory Audit Program",
+   "amount": 40740000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Kiko Pangilinan",
+   "item": "Commission on Audit",
+   "amount": 40734510,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Mark Villar",
+   "item": "Climate-resilient client-facing structures",
+   "amount": 40000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "JV Ejercito",
+   "item": "Additional subsidy",
+   "amount": 40000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Robin Padilla",
+   "item": "Indigenous Peoples Community Case Action Program (legal services)",
+   "amount": 37700000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Chiz Escudero",
+   "item": "Recall, special elections, referenda and initiative",
+   "amount": 35000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Borromeo Field, Philippine Military Academy (rehabilitation)",
+   "amount": 30000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Risa Hontiveros",
+   "item": "IACAT and NCC-OSAEC (Batang Ligtas Act)",
+   "amount": 30000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Risa Hontiveros",
+   "item": "Local health facilities, San Fernando, Pampanga",
+   "amount": 30000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Robin Padilla",
+   "item": "Policy and advisory function (consultations, hearings)",
+   "amount": 30000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Robin Padilla",
+   "item": "Madrasa Rehabilitation Program",
+   "amount": 30000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Robin Padilla",
+   "item": "School-based feeding program (Expanded School Nutrition Program)",
+   "amount": 30000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Chiz Escudero",
+   "item": "Supervision of elections, referenda, recall and plebiscites",
+   "amount": 30000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Erwin Tulfo",
+   "item": "Apok-Apok farm-to-market road, Aborlan, Palawan",
+   "amount": 30000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Imee Marcos",
+   "item": "Ilocos Norte Police Provincial Office Command Center, Laoag",
+   "amount": 30000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Joel Villanueva",
+   "item": "National Children's Hospital \u2014 plantilla and training",
+   "amount": 26656000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Malikhaing Pinoy Program",
+   "amount": 25000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Pia Cayetano",
+   "item": "Programs",
+   "amount": 25000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Robin Padilla",
+   "item": "Film education program",
+   "amount": 25000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Sherwin \"Win\" Gatchalian",
+   "item": "Haven area buildings and facilities",
+   "amount": 24160000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Loren Legarda",
+   "item": "Tourism",
+   "amount": 21000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "UP Archipelagic and Ocean Virtual University",
+   "amount": 20000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Migz Zubiri",
+   "item": "Trainers and coaches development",
+   "amount": 20000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Bam Aquino",
+   "item": "Government Internship Program",
+   "amount": 20000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Pia Cayetano",
+   "item": "Personnel services and facility rehabilitation",
+   "amount": 20000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Risa Hontiveros",
+   "item": "Local health facilities, Manila",
+   "amount": 20000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Robin Padilla",
+   "item": "Philippine Halal Growth and Muslim Community Economic Empowerment",
+   "amount": 20000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Robin Padilla",
+   "item": "Philippine Center for Education Resilience and Learning Continuity",
+   "amount": 20000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Robin Padilla",
+   "item": "Functional Literacy, Education and Mass Media Survey (FLEMMS)",
+   "amount": 20000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Robin Padilla",
+   "item": "Emergency Repatriation Fund",
+   "amount": 20000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Mark Villar",
+   "item": "Women's and Children's Crisis Center special support facility",
+   "amount": 20000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Camille Villar",
+   "item": "Women and Children Crisis Center",
+   "amount": 20000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Sherwin \"Win\" Gatchalian",
+   "item": "Partnership with DOST-FNRI (EDCOM 2)",
+   "amount": 18000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Risa Hontiveros",
+   "item": "Super barangay health center, San Narciso, Zambales",
+   "amount": 18000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Camille Villar",
+   "item": "Various hospitals",
+   "amount": 18000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Camille Villar",
+   "item": "Natural resources programs",
+   "amount": 18000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Sherwin \"Win\" Gatchalian",
+   "item": "Haven for Children, Muntinlupa \u2014 facilities",
+   "amount": 16200000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Kiko Pangilinan",
+   "item": "Department of Education",
+   "amount": 15188893,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Robin Padilla",
+   "item": "Personnel services",
+   "amount": 15000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Mark Villar",
+   "item": "Public hospitals \u2014 cancer facilities",
+   "amount": 15000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "JV Ejercito",
+   "item": "ILO Convention 185 and RA 12021 (seafarers)",
+   "amount": 15000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "PNPA hosting of the APTA General Assembly",
+   "amount": 13007000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Robin Padilla",
+   "item": "Screenings and publications (Sinemalaya, Gawad Alternatibo)",
+   "amount": 11500000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "UP NCPAG AGAPAY project",
+   "amount": 10000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Sherwin \"Win\" Gatchalian",
+   "item": "North Luzon Campus gymnasium renovation",
+   "amount": 10000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Sherwin \"Win\" Gatchalian",
+   "item": "Research on lowering electricity rates",
+   "amount": 10000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Migz Zubiri",
+   "item": "Philippine art legacy initiative, Embassy in Madrid (Prado)",
+   "amount": 10000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Joel Villanueva",
+   "item": "Vehicles",
+   "amount": 10000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Pia Cayetano",
+   "item": "Barangay-level El Ni\u00f1o adaptation",
+   "amount": 10000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Robin Padilla",
+   "item": "Institute of Islamic Studies \u2014 Project Umran",
+   "amount": 10000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Kiko Pangilinan",
+   "item": "Women and Children Crisis Center",
+   "amount": 10000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Sherwin \"Win\" Gatchalian",
+   "item": "Licensure examination for professional teachers",
+   "amount": 8000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "JV Ejercito",
+   "item": "National Cooperative Development Convention and policy summit",
+   "amount": 7000000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Go Local program",
+   "amount": 6760000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Panfilo \"Ping\" Lacson",
+   "item": "Information Systems Strategic Plan",
+   "amount": 5937000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Robin Padilla",
+   "item": "Content development (Dokyo Bata)",
+   "amount": 5700000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Pia Cayetano",
+   "item": "CLIMA knowledge and localized information",
+   "amount": 5000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Robin Padilla",
+   "item": "Sheikh Karimul Macdum Mosque, RA 10573 implementation",
+   "amount": 5000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Robin Padilla",
+   "item": "Crew Care Subsidies and Welfare Fund",
+   "amount": 5000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Migz Zubiri",
+   "item": "Virtual cultural Olympics on climate change (SDG project)",
+   "amount": 5000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Robin Padilla",
+   "item": "Scholarship alternative pathways (ETEEAP, micro-credentials)",
+   "amount": 4100000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Robin Padilla",
+   "item": "UP CEDEV research and policy dialogues",
+   "amount": 3000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "JV Ejercito",
+   "item": "Feasibility study activities",
+   "amount": 2500000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "JV Ejercito",
+   "item": "Comprehensive literacy assessment",
+   "amount": 2500000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Robin Padilla",
+   "item": "ROTC uniforms, four UP campuses",
+   "amount": 2000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Robin Padilla",
+   "item": "Media and information literacy education",
+   "amount": 2000000,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Alan Peter Cayetano",
+   "item": "Various infrastructure projects",
+   "amount": 1800000,
+   "method": "no match",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  },
+  {
+   "senator": "Jinggoy Estrada",
+   "item": "Amendments not received \u2014 preventive suspension",
+   "amount": 0,
+   "method": "no layer",
+   "basis": "",
+   "lines": 0,
+   "matched_php": 0
+  }
+ ]
+}

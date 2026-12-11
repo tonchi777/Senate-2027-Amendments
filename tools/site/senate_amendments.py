@@ -321,9 +321,33 @@ Region 1, and the annexes carry {peso(dict(by_region).get("Region II", [0, 0])[1
 {peso(dict(by_region).get("Region IV-A", [0, 0])[1])} and
 {peso(dict(by_region).get("Region I", [0, 0])[1])} of floor insertions there — right order of
 magnitude, but shared with every other senator who filed for the same provinces.</p>
-<p><a href="/budget-2027/who-inserted-what.html">Find any project and who inserted it</a> does the
-project-level reading; this register does the naming. Joining them is possible by place and amount, as
-the House Locator does, but it is inference and is not attempted here.</p>
+<h3 id="attempt">We tried the join. It produced one project.</h3>
+<p>The attempt is in the repository (<code>tools/attribute_projects.py</code>): take a place name from
+what the senator actually said, keep only project lines whose own name carries that place, keep only
+lines belonging to the agency he was talking about, and accept an attribution only when the amounts
+agree to the peso. Run over all 250 amount-bearing rows against all {ins_rows:,} floor-inserted lines,
+it attributes <b>one</b>: Erwin Tulfo's ₱80M for the Santa Maria, Bulacan General Hospital, which is a
+HFEP line printed as <i>“St a. Maria Bulacan General Hospit al”</i> at exactly ₱80,000,000.</p>
+<p>That is the whole harvest, and the reasons are structural, not fixable by a better matcher:</p>
+<ul class="notes">
+<li><b>Senators read programmes, not projects.</b> “₱1.9 billion for various infrastructure projects”
+cannot be joined to anything. Only four senators read a facility by name.</li>
+<li><b>The project file covers five layers only</b> — DPWH, farm-to-market roads, health facilities,
+irrigation and DepEd classrooms. DSWD, CHED, TESDA, DA's program funds, DOTr, the PNP and the rest are
+not in it, so most of the {len(rows)} rows have no candidate universe at all.</li>
+<li><b>Place stops discriminating where the money sits.</b> 19% of DPWH's floor insertions are listed
+under NCR because DPWH lodges anything ₱50M and up with Central Office, which is the same wall the
+House insertions hit.</li>
+<li><b>Amounts repeat.</b> Fourteen separate floor lines are ₱80M. An amount on its own is therefore not
+evidence, which is why the matcher refuses to use one.</li>
+<li><b>The names are OCR-damaged</b> — “Hospit al”, “St a. Maria” — so exact matching is brittle even
+where the senator spoke the full name.</li>
+</ul>
+<p>What would change this: the Senate's promised upload of every amendment by senator (which it said on
+the floor would be organised that way), or the DPWH request letters behind each insertion. Until one of
+those exists, the honest state of the art is the table above: a senator, an agency, an amount, and no
+project list. <a href="/budget-2027/who-inserted-what.html">Find any project and who inserted it</a>
+still does the project-level reading from the documents.</p>
 
 <h2 id="senators">By senator</h2>
 <p class="sub">Click a name to filter the register below. Amounts exclude each senator's announced
@@ -374,6 +398,7 @@ this was built.</li>
 <ul class="data">
 <li><a href="/budget-2027/data/senate_amendments_s28.csv">The register (307 rows, CSV)</a> — quote, timestamp and transcript block for every row</li>
 <li><a href="/budget-2027/data/senate_amendments_s28_by_senator.csv">By senator (CSV)</a></li>
+<li><a href="/budget-2027/data/senate_floor_project_attribution.csv">The attempted project join (CSV)</a> — 1,908 floor lines, one attributed</li>
 <li><a href="/budget-2027/what-the-senate-did.html">What the Senate did, in brief</a> — the third-reading version this register was checked against</li>
 <li><a href="/budget-2027/who-inserted-what.html">Find any project and who inserted it</a></li>
 <li><a href="/budget-2027/senate-committee-report-131.html">Committee Report 131, department by department</a> — the baseline these amendments were filed against</li>
