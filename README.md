@@ -42,6 +42,7 @@ senator, which is the whole reason this record exists.
 | `tools/site/senate_amendments.py` | builds the floor page: register, lump sums, insertions, cross-reference |
 | `tools/site/senators.py` | builds the roster and the 22 per-senator pages |
 | `tools/site/slugs.py` | senator URL slugs (surname-first, suffixes stripped) |
+| `tools/site/places.py` | the six infrastructure asks read with no figure (marked ✓ in the by-senator tables) and the places senators named for infrastructure (Zubiri: Region 10, Bukidnon; Raffy Tulfo: Regions I, II, IV-A). The senator pages show the Senate's floor-inserted DPWH projects located there, read from the site's `data/senate_3rd_project_districts.csv` and `district_infra_2027_districts.csv` (`senators.py --data`): where the projects went, not who proposed them |
 | `tools/site/shell.html` | captured head/CSS from the FY2027 budget site, so pages cannot drift |
 
 ## The pipeline, as it was run
@@ -160,7 +161,8 @@ python3 tools/site/senate_amendments.py \
 
 # the roster and the 22 senator pages
 python3 tools/site/senators.py \
-  --out ~/Github/LagingPasulong/public/budget-2027/senators
+  --out ~/Github/LagingPasulong/public/budget-2027/senators \
+  --data ~/Github/LagingPasulong/public/budget-2027/data
 
 # data downloads
 cp amendments.csv ~/Github/LagingPasulong/public/budget-2027/data/senate_amendments_s28.csv
