@@ -17,24 +17,29 @@ import os
 BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DEFAULT_DEPTS = os.path.expanduser(
     "~/Github/budget-2027-ocr/Comparison/nep_house_senate_2027_departments.csv")
+DEFAULT_THIRD = os.path.expanduser(
+    "~/Github/LagingPasulong/public/budget-2027/data/senate_3rd_vs_cr131_lines.csv")
 
 TITLE = "The Senate's 307 floor amendments, tied to the senator who proposed each one"
 DESC = ("Every individual amendment to the FY2027 budget read into the record on 7 December 2026, "
         "with its senator, its amount as spoken, and the line it was meant to change: ₱70.30B of "
         "reductions against ₱165.72B of increases, ₱86.62B of it with no identified source.")
 
-# The floor asks this page sets against what the committee report had already done.
-# (senator, item substring, department row in the CR 131 table, what to say)
+# The floor asks this page sets
+# The floor asks this page sets against two printed documents: Committee Report 131
+# (what the Senate version had already done) and the Senate's third-reading version
+# (what the floor actually moved). Both are read from published CSVs.
 XREF = [
-    ("Lacson", "Protective Services / AICS", "DEPARTMENT OF SOCIAL WELFARE AND DEVELOPMENT", "cut further"),
-    ("Lacson", "Medical Assistance Program (MAIFIP)", "DEPARTMENT OF HEALTH", "cut further"),
-    ("Lacson", "TUPAD", "DEPARTMENT OF LABOR AND EMPLOYMENT", "not taken"),
-    ("Lacson", "Lump-sum and duplicate appropriations", "DEPARTMENT OF PUBLIC WORKS AND HIGHWAYS", "subsumed"),
-    ("Gatchalian", "295 flagged projects removed from the Committee Report", "DEPARTMENT OF PUBLIC WORKS AND HIGHWAYS", "subsumed"),
-    ("Ejercito", "School-based feeding program, additional (total to 24.66B)", "DEPARTMENT OF EDUCATION", "added"),
-    ("Bam Aquino", "Facilities and buildings, 25 SUCs", "STATE UNIVERSITIES AND COLLEGES", "added"),
-    ("Pia Cayetano", "Carrying capacity of medical SUCs", "STATE UNIVERSITIES AND COLLEGES", "added"),
-    ("Alan Peter Cayetano", "Various infrastructure projects", "DEPARTMENT OF PUBLIC WORKS AND HIGHWAYS", "unfunded"),
+    ("Lacson", "Protective Services / AICS", ["SOCIAL WELFARE"], "cut"),
+    ("Lacson", "Financial Assistance to LGUs (FALGU)", ["ALLOCATIONS TO LOCAL GOVERNMENT"], "cut"),
+    ("Lacson", "Medical Assistance Program (MAIFIP)", ["DEPARTMENT OF HEALTH"], "cut"),
+    ("Lacson", "TUPAD", ["LABOR AND EMPLOYMENT"], "cut"),
+    ("Lacson", "Lump-sum and duplicate appropriations", ["PUBLIC WORKS"], "cut"),
+    ("Gatchalian", "295 flagged projects removed from the Committee Report", ["PUBLIC WORKS"], "cut"),
+    ("Ejercito", "School-based feeding program, additional (total to 24.66B)", ["DEPARTMENT OF EDUCATION"], "add"),
+    ("Bam Aquino", "Facilities and buildings, 25 SUCs", ["STATE UNIVERSITIES"], "add"),
+    ("Pia Cayetano", "Carrying capacity of medical SUCs", ["STATE UNIVERSITIES"], "add"),
+    ("Pia Cayetano", "Subsidy with earmarking (accepted by the committee)", ["BUDGETARY SUPPORT TO GOVERNMENT"], "add"),
 ]
 
 
@@ -75,15 +80,32 @@ def load_depts(path):
     return out
 
 
+def load_third(path):
+    """Department rows of the Senate third-reading version: the FLOOR column is the
+    change the plenary made to the committee report, in thousand pesos."""
+    if not os.path.exists(path):
+        return {}
+    out = {}
+    for r in csv.DictReader(open(path, encoding="utf-8")):
+        if r["LEVEL"] != "department" or not r["NAME"]:
+            continue
+        out[r["NAME"]] = {"DEPARTMENT": r["NAME"],
+                          "FLOOR": int(r["FLOOR"] or 0) * 1000,
+                          "CHANGE": int(r["THIRD_READING_CHANGE"] or 0) * 1000}
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="senate-amendments-2026.html")
     ap.add_argument("--depts", default=DEFAULT_DEPTS)
+    ap.add_argument("--third", default=DEFAULT_THIRD)
     a = ap.parse_args()
 
     rows = load_rows()
     summ = load_summary()
     depts = load_depts(a.depts)
+    third = load_third(a.third)
 
     gross_inc = sum(int(s["gross_increase_php"]) for s in summ)
     gross_cut = sum(int(s["gross_cut_php"]) for s in summ)
@@ -110,20 +132,44 @@ def main():
             f'<td class="n neg">{peso(s["gross_cut_php"])}</td>'
             f'<td class="n">{peso(s["net_php"])}</td></tr>')
 
-    # cross-reference table
+    # cross-reference table: the ask, what CR 131 had done, and what the floor did
     xrows = []
-    for sen, item, dept, read in XREF:
+    for sen, item, keys, want in XREF:
         ask = next((r for r in rows if sen.split()[0] in r["senator"] and item in r["item"]), None)
-        d = depts.get(dept)
-        if not d:
+        crk = next((k for k in depts if any(x in k for x in keys)), None)
+        flk = next((k for k in third if any(x in k for x in keys)), None)
+        cr, fl = (depts.get(crk) if crk else None), (third.get(flk) if flk else None)
+        if cr is None and fl is None:
             continue
-        delta = d["SENATE"] - d["HOUSE"]
-        cls = "pos" if delta > 0 else "neg"
+        cr_delta = (cr["SENATE"] - cr["HOUSE"]) if cr else None
+        fl_delta = fl["FLOOR"] if fl else None
+        if fl_delta is None:
+            read = "no third-reading line"
+        elif want == "cut":
+            read = "landed" if fl_delta < 0 else "not taken"
+        else:
+            read = "landed" if fl_delta > 0 else "not taken"
+        amt = ask["amount_php"] if ask else 0
+        if fl_delta is not None and amt:
+            share = abs(fl_delta) / abs(amt)
+            read += f" ({share:.0%} of the ask)" if share >= 0.05 else ""
+        label = crk or flk or "—"
         xrows.append(
             f'<tr><th scope="row">{html.escape(sen)}</th>'
-            f'<td>{html.escape(item)}</td><td class="n">{peso(ask["amount_php"]) if ask else "—"}</td>'
-            f'<td>{html.escape(dept_name(dept))}</td>' 
-            f'<td class="n {cls}">{peso(delta)}</td><td>{html.escape(read)}</td></tr>')
+            f'<td>{html.escape(item)}</td><td class="n">{peso(amt) if amt else "—"}</td>'
+            f'<td>{html.escape(dept_name(label))}</td>'
+            f'<td class="n {"pos" if (cr_delta or 0) > 0 else "neg"}">{peso(cr_delta) if cr_delta else "—"}</td>'
+            f'<td class="n {"pos" if (fl_delta or 0) > 0 else "neg"}">{peso(fl_delta) if fl_delta else "—"}</td>'
+            f'<td>{html.escape(read)}</td></tr>')
+
+    def dpwh_net():
+        crk = next((k for k in depts if "PUBLIC WORKS" in k), None)
+        cr = depts.get(crk) if crk else None
+        return (cr["SENATE"] - cr["HOUSE"] if cr else 0) + fl_of("PUBLIC WORKS")
+
+    def fl_of(key):
+        v = next((v for k, v in third.items() if key in k), None)
+        return v["FLOOR"] if v else 0
 
     body = f"""
 <body>
@@ -182,19 +228,38 @@ the Lacson and Gatchalian reductions, the ₱19.8B PhilHealth line, ₱2.23B mor
 ₱10.6B moved into zero-balance billing. It is a statement that the remaining
 <strong>{peso(net)}</strong> has no identified funder on this record.</p>
 
-<h2 id="cross">The floor against Committee Report 131</h2>
-<p class="sub">The committee report prints department and agency totals, not programme lines, so the
-nearest printed check on a floor amendment is the department it lands in. Read this as: what the
-senator asked for, and what the Senate version had already done to that department before he spoke.</p>
+<h2 id="cross">Did it land? The ask against the printed record</h2>
+<p class="sub">Two printed documents can test the floor: Committee Report 131 (what the Senate version
+had already done against the House), and the Senate version as passed on third reading on 10 December
+(what the floor actually moved). Both print department totals rather than programme lines, so the
+department is the nearest check on any single amendment.</p>
 <table class="t">
 <thead><tr><th>Senator</th><th>Floor ask</th><th class="n">Amount</th><th>Department</th>
-<th class="n">CR 131 vs House</th><th>Read</th></tr></thead>
+<th class="n">CR 131 vs House</th><th class="n">Floor vs CR 131</th><th>Read</th></tr></thead>
 <tbody>{''.join(xrows)}</tbody></table>
-<p class="caveat">“Not taken” means the department total went <em>up</em> against the House, so the
-proposed cut is not in CR 131. “Subsumed” means the department was cut for other reasons at a larger
-scale, so the floor amendment cannot be picked out of the total. “Cut further” / “added” means the
-direction matches and the size does not resolve. Source: the General Summary of Committee Report 131,
-department and fund rows, in thousand pesos.</p>
+<p class="caveat">The last column compares the direction of the ask with the direction the floor moved
+that department; the percentage is the floor's move as a share of the ask, and it is shown only where
+the two are within a factor of twenty of each other. It is not proof that a particular senator's line
+was the one adopted — the department total aggregates every member's amendments. Source: the General
+Summary of Committee Report 131 and <code>senate_3rd_vs_cr131_lines.csv</code>, in thousand pesos.</p>
+
+<p>The floor's own largest movements, at department grain, show which way the money went:</p>
+<ul class="notes">
+<li><b>DPWH <span class="pos">{peso(fl_of("PUBLIC WORKS"))}</span></b> — added back on the floor after
+the committee had cut ₱66.20B, leaving the third-reading DPWH figure {peso(dpwh_net())} against the House:
+still a cut, but a smaller one than the committee report made.</li>
+<li><b>Local government support <span class="neg">{peso(fl_of("ALLOCATIONS TO LOCAL GOVERNMENT"))}</span></b>
+— the FALGU cut that Lacson asked for, at department scale, against the ₱20B he proposed.</li>
+<li><b>DSWD <span class="neg">{peso(fl_of("SOCIAL WELFARE"))}</span></b> — the ayuda cut landing,
+against ₱25.14B asked for AICS alone.</li>
+<li><b>Labor <span class="pos">{peso(fl_of("LABOR AND EMPLOYMENT"))}</span></b> — up, not down: the
+₱8.88B TUPAD cut was <em>not</em> taken.</li>
+<li><b>Health <span class="pos">{peso(fl_of("DEPARTMENT OF HEALTH"))}</span></b> — up, because the
+PhilHealth and hospital additions were larger than the MAIFIP reduction taken out of the same department.</li>
+<li><b>SUCs <span class="pos">{peso(fl_of("STATE UNIVERSITIES"))}</span></b> and
+<b>DepEd <span class="pos">{peso(fl_of("DEPARTMENT OF EDUCATION"))}</span></b> — the education asks
+that did land.</li>
+</ul>
 
 <h2 id="senators">By senator</h2>
 <p class="sub">Click a name to filter the register below. Amounts exclude each senator's announced
@@ -245,6 +310,8 @@ this was built.</li>
 <ul class="data">
 <li><a href="/budget-2027/data/senate_amendments_s28.csv">The register (307 rows, CSV)</a> — quote, timestamp and transcript block for every row</li>
 <li><a href="/budget-2027/data/senate_amendments_s28_by_senator.csv">By senator (CSV)</a></li>
+<li><a href="/budget-2027/what-the-senate-did.html">What the Senate did, in brief</a> — the third-reading version this register was checked against</li>
+<li><a href="/budget-2027/who-inserted-what.html">Find any project and who inserted it</a></li>
 <li><a href="/budget-2027/senate-committee-report-131.html">Committee Report 131, department by department</a> — the baseline these amendments were filed against</li>
 <li><a href="/budget-2027/senate-annex-a.html">Where the ₱99.30B DPWH cut lands</a></li>
 <li><a href="/budget-2027/senate-annex-b.html">Annex “B”, provision by provision</a></li>
