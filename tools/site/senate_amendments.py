@@ -22,6 +22,7 @@ DEFAULT_THIRD = os.path.expanduser(
 DEFAULT_ORIGINS = os.path.expanduser(
     "~/Github/LagingPasulong/public/budget-2027/data/senate_3rd_project_origins.csv")
 
+VIDEO = "https://www.youtube.com/watch?v=J-8Eyf5XKNQ"
 TITLE = "The Senate's 307 floor amendments, tied to the senator who proposed each one"
 DESC = ("Every individual amendment to the FY2027 budget read into the record on 7 December 2026, "
         "with its senator, its amount as spoken, and the line it was meant to change: ₱70.30B of "
@@ -127,6 +128,112 @@ def main():
     depts = load_depts(a.depts)
     third = load_third(a.third)
     origins = load_origins(a.origins)
+
+    # ---- the infrastructure insertions as they were read out ----------------
+    # Every entry below is a lump sum spoken on the floor. The quote must be in
+    # the transcript verbatim or the build stops: same rule as the register.
+    transcript = open(os.path.join(BASE, "SENATE_S28_transcript_2026-12-07.md"),
+                      encoding="utf-8").read()
+    byid = {r["id"]: r for r in rows}
+
+    def yt(t):
+        h, m, s = (int(x) for x in t.split(":"))
+        return f"{VIDEO}&t={h * 3600 + m * 60 + s}s"
+
+    LUMP = [
+        ("96", "250 million under the Network Development Program", "DPWH · Network Development Program"),
+        ("97", "2.6 billion under the Convergence and Special Support Program", "DPWH · Convergence and Special Support Program"),
+        ("98", "280 million under the Flood Management Program", "DPWH · Flood Management Program"),
+        ("229", "a total of 980 million for various infrastructure projects", "DPWH · various infrastructure projects"),
+        ("261", "for Various Infrastructure Projects for 2.606 billion pesos", "DPWH · Office of the Secretary, various"),
+        ("271", "Region 2 amounting to P900 million pesos", "DPWH · Region II roadworks and agricultural access"),
+        ("272", "Region 4A amounting to 1 billion", "DPWH · Region IV-A"),
+        ("273", "And Region 1 amounting to 400 million", "DPWH · Region I"),
+        ("290", "the amount of 1.9 billion to fund various infrastructure projects", "DPWH · identified from LGU requests"),
+        ("304", "Various Infrastructure Projects, 1.8", "DPWH · as read; the unit was not stated"),
+        ("83", "P150 million for the Department of National Defense for the development of critical "
+               "infrastructure in the Kalayaan Island Group", "DND · Kalayaan Island Group, Palawan"),
+    ]
+    NOFIG = [
+        ("102", "A portion of these amendments are directed towards various priority infrastructure and "
+                "local community projects in Region 10 and Bukidnon"),
+        ("151", "I submitted just two amendments last year"),
+        ("218", "To facilitate network development programs and enhance community access to essential "
+                "services through bypass and diversion roads"),
+        ("222", "I respectfully submit this proposed amendment to the 2027 General Appropriations Bill"),
+        ("237", "Additional funding for various infrastructure projects that will accelerate development"),
+        ("255", "funding for various DPWH infrastructure projects backed by LGU requests"),
+    ]
+
+    for rid, q, _ in LUMP:
+        if q not in transcript:
+            raise SystemExit(f"quote for row {rid} is not verbatim in the transcript: {q!r}")
+    for rid, q in NOFIG:
+        if q not in transcript:
+            raise SystemExit(f"quote for row {rid} is not verbatim in the transcript: {q!r}")
+
+    lrows, lump_total, lump_dpwh = [], 0, 0
+    for rid, q, label in LUMP:
+        r = byid[rid]
+        amt = int(r["amount_php"])
+        lump_total += amt
+        if r["agency"] == "DPWH":
+            lump_dpwh += amt
+        lrows.append(
+            f'<tr><th scope="row">{html.escape(r["senator"])}</th>'
+            f'<td>{html.escape(label)}</td><td class="n">{peso(amt)}</td>'
+            f'<td class="q">“{html.escape(q)}”</td>'
+            f'<td class="n"><a href="{yt(r["time"])}" target="_blank" rel="noopener">{r["time"]}</a></td></tr>')
+
+    nrows = []
+    for rid, q in NOFIG:
+        r = byid[rid]
+        nrows.append(
+            f'<tr><th scope="row">{html.escape(r["senator"])}</th>'
+            f'<td>{html.escape(r["agency"])}</td>'
+            f'<td class="q">“{html.escape(q)}”</td>'
+            f'<td class="n"><a href="{yt(r["time"])}" target="_blank" rel="noopener">{r["time"]}</a></td></tr>')
+
+    lump_section = f"""<h2 id="infra">The infrastructure insertions, as the senators read them</h2>
+<p>Every peso the floor added to public works that can be tied to a named senator was read out as a
+<b>lump sum over a programme</b> — “2.6 billion under the Convergence and Special Support Program”,
+“1.9 billion to fund various infrastructure projects”. Not one senator read a project. The lists went to
+the Finance Committee on paper, and the amounts below are what was said into the record; the timecodes
+open the livestream at the moment the senator spoke.</p>
+<table class="t">
+<thead><tr><th>Senator</th><th>The insertion</th><th class="n">Amount</th>
+<th>What the senator said</th><th class="n">Read at</th></tr></thead>
+<tbody>{''.join(lrows)}</tbody>
+<tfoot><tr><th colspan="2">Named in lump sums</th><th class="n">{peso(lump_total)}</th>
+<th colspan="2">of which DPWH {peso(lump_dpwh)}</th></tr></tfoot></table>
+<p class="caveat">Four of the eleven are Senator Gatchalian's, and his three DPWH lines are the only ones
+given a programme rather than a place. Senator Tulfo is the only one who broke his ask down
+geographically — Region II, Region IV-A, Region I — which is why his figures are the only ones the
+third-reading annexes can even be tested against. Senator A.P. Cayetano's “1.8” was read without a unit;
+the register records it as ₱1.8M with the doubt left visible rather than repaired.</p>
+
+<h3 id="infra-nofig">Spoken on the floor, no figure given</h3>
+<p>Six more senators put infrastructure amendments on the table and read no amount at all. Their lists
+went in writing, and nothing in the record can size them.</p>
+<table class="t">
+<thead><tr><th>Senator</th><th>Agency</th><th>What the senator said</th><th class="n">Read at</th></tr></thead>
+<tbody>{''.join(nrows)}</tbody></table>
+
+<h3 id="infra-source">Where the money actually came from</h3>
+<p>The Finance chair said it plainly at 4:21 p.m.: the DPWH sent the committee a letter on
+<b>29 November 2026</b>, signed by its new Secretary Giovanni Lopez, with an
+<b>agency-initiated proposal of ₱44.151B</b> — and the floor insertions were vetted out of requests of
+that kind, from LGUs and from the agency itself, each one checked against the DPWH documentary
+requirements. That is the mechanical reason the documents carry no senator column: at this stage the
+proposal is the agency's, and the senator is the sponsor of a package, not the author of a road.</p>
+<p>Senator Lacson is the exception on the other side of the ledger. He moved
+<b>₱6.75B “in lump sum appropriations and ₱127.5M in duplicate appropriations”</b> out of DPWH as two
+numbered cuts, and he is the only senator who named a project when restoring money — ₱8B for the
+Bataan–Cavite interlink bridge and ₱6B for Phase 1 of the Laguna Lakeshore Road Network. Those two are
+the only infrastructure projects named on the floor all afternoon, and both were NEP lines rather than
+floor insertions, which is why neither appears in the ₱{lump_dpwh/1e9:.2f}B of named lump sums above.</p>
+
+"""
 
     gross_inc = sum(int(s["gross_increase_php"]) for s in summ)
     gross_cut = sum(int(s["gross_cut_php"]) for s in summ)
@@ -297,7 +404,7 @@ PhilHealth and hospital additions were larger than the MAIFIP reduction taken ou
 that did land.</li>
 </ul>
 
-<h2 id="insertions">The projects are in the documents; the names are in the transcript</h2>
+{lump_section}<h2 id="insertions">Where the insertions landed</h2>
 <p>No senator read a project list on the floor. What was read were programme amounts — “2.6 billion
 under the Convergence and Special Support Program”, “1.9 billion for various infrastructure projects”,
 “980 million for various infrastructure projects” — and the lists went to the Finance Committee on
