@@ -245,6 +245,9 @@ floor insertions, which is why neither appears in the ₱{lump_dpwh/1e9:.2f}B of
     gross_cut = sum(int(s["gross_cut_php"]) for s in summ)
     net = gross_inc - gross_cut
     amounted = sum(int(s["amounted_items"]) for s in summ)
+    n_amt_rows = sum(1 for r in rows if int(r["amount_php"] or 0) > 0)
+    n_no_amt = len(rows) - n_amt_rows
+    n_fig_senators = len({r["senator"] for r in rows if int(r["amount_php"] or 0) > 0})
 
     shell = open(os.path.join(BASE, "tools", "site", "shell.html"), encoding="utf-8").read()
     head = shell.replace("{{TITLE}}", html.escape(TITLE)).replace("{{DESC}}", html.escape(DESC))
@@ -343,7 +346,7 @@ floor insertions, which is why neither appears in the ₱{lump_dpwh/1e9:.2f}B of
 <p class="kicker">Senate · 7 December 2026 · Session No. 28</p>
 <h1>{html.escape(TITLE)}</h1>
 <p class="lede">The Senate opened the period of amendments on House Bill No. 10858 at 1:17 p.m.
-and closed it at 4:29 p.m. In between, nineteen senators put {len(rows) - 57} figures on the record.
+and closed it at 4:29 p.m. In between, {n_fig_senators} senators put {n_amt_rows} figures on the record.
 This page is every one of them — the amount as it was spoken, the agency it was aimed at, and the
 senator whose amendment it was — because in the House the amendments were institutional and
 nobody's name was attached, and here every peso has one.</p>
@@ -483,8 +486,9 @@ Amounts exclude each senator's announced package total, so itemised lines are no
 <thead><tr><th>Senator</th><th class="n">Amendments</th><th class="n">Increases</th>
 <th class="n">Reductions</th><th class="n">Net ask</th><th class="n">Filter</th></tr></thead>
 <tbody>{''.join(srows)}</tbody></table>
-<p class="caveat">57 further rows carry no amount: packages submitted in writing and read for the
-record, and senators who named agencies without naming figures.</p>
+<p class="caveat">{n_no_amt} rows carry no amount — {n_no_amt - 1} amendments submitted in writing and
+read for the record, plus the single row kept for Senator Estrada, whose amendments were not entertained.
+Four senators never named a figure at all: Sotto, Lapid, Go and Estrada.</p>
 
 <h2 id="reg">The register</h2>
 <div class="finder">
