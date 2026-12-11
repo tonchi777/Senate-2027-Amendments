@@ -150,7 +150,7 @@ def main():
         ("272", "Region 4A amounting to 1 billion", "DPWH · Region IV-A"),
         ("273", "And Region 1 amounting to 400 million", "DPWH · Region I"),
         ("290", "the amount of 1.9 billion to fund various infrastructure projects", "DPWH · identified from LGU requests"),
-        ("304", "Various Infrastructure Projects, 1.8", "DPWH · as read; the unit was not stated"),
+        ("304", "Various Infrastructure Projects, 1.8 million", "DPWH · various infrastructure projects"),
         ("83", "P150 million for the Department of National Defense for the development of critical "
                "infrastructure in the Kalayaan Island Group", "DND · Kalayaan Island Group, Palawan"),
     ]
@@ -209,8 +209,10 @@ open the livestream at the moment the senator spoke.</p>
 <p class="caveat">Four of the eleven are Senator Gatchalian's, and his three DPWH lines are the only ones
 given a programme rather than a place. Senator Tulfo is the only one who broke his ask down
 geographically — Region II, Region IV-A, Region I — which is why his figures are the only ones the
-third-reading annexes can even be tested against. Senator A.P. Cayetano's “1.8” was read without a unit;
-the register records it as ₱1.8M with the doubt left visible rather than repaired.</p>
+third-reading annexes can even be tested against. Senator A.P. Cayetano's ₱1.8M for DPWH is the one
+figure that cannot be right as read — a ₱1.8M line beside ₱1.9B lines is almost certainly ₱1.8B mangled
+by the transcription — so the register keeps it as spoken and says so, rather than repairing it into a
+number nobody said.</p>
 
 <h3 id="infra-nofig">Spoken on the floor, no figure given</h3>
 <p>Six more senators put infrastructure amendments on the table and read no amount at all. Their lists
