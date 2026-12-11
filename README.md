@@ -88,6 +88,25 @@ read the audio:
 - **"Accepted" ≠ funded.** The committee's phrase for every member was "considered
   … subject to available fiscal space".
 
+## Publishing
+
+```
+python3 tools/site/senate_amendments.py \
+  --out ~/Github/LagingPasulong/public/budget-2027/senate-amendments-2026.html
+cp amendments.csv ~/Github/LagingPasulong/public/budget-2027/data/senate_amendments_s28.csv
+cp amendments_by_senator.csv ~/Github/LagingPasulong/public/budget-2027/data/senate_amendments_s28_by_senator.csv
+```
+
+The page takes its head and CSS from `tools/site/shell.html`, a captured copy of the FY2027
+budget site's stylesheet, so it does not drift from the other pages. It cross-references
+`budget-2027-ocr/Comparison/nep_house_senate_2027_departments.csv` (the General Summary of
+Committee Report 131) when that file is present; without it the cross-reference table is
+simply left out.
+
+**It is live at** https://laging.pasulong.cc/budget-2027/senate-amendments-2026.html, linked
+from the Senate landing page, the hub's "Start here", and the methods page — where it is
+named as the one page whose figures are *as spoken* rather than read from a printed total.
+
 ## Next
 
 1. **The Senate's own uploaded amendments** — the Senate President undertook on the
