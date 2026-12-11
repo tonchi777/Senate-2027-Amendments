@@ -39,7 +39,6 @@ XREF = [
     ("Ejercito", "School-based feeding program, additional (total to 24.66B)", ["DEPARTMENT OF EDUCATION"], "add"),
     ("Bam Aquino", "Facilities and buildings, 25 SUCs", ["STATE UNIVERSITIES"], "add"),
     ("Pia Cayetano", "Carrying capacity of medical SUCs", ["STATE UNIVERSITIES"], "add"),
-    ("Pia Cayetano", "Subsidy with earmarking (accepted by the committee)", ["BUDGETARY SUPPORT TO GOVERNMENT"], "add"),
 ]
 
 
@@ -52,7 +51,7 @@ def peso(n):
 
 
 def dept_name(d):
-    words = d.title().replace(" And ", " and ").replace(" Of ", " of ").split()
+    words = d.title().replace(" And ", " and ").replace(" Of ", " of ").replace(" To ", " to ").split()
     fix = {"Pnp": "PNP", "Afp": "AFP", "Dnd": "DND", "Doh": "DOH", "Deped": "DepEd"}
     return " ".join([fix[w] if w in fix else w for w in words])
 
@@ -152,7 +151,7 @@ def main():
         amt = ask["amount_php"] if ask else 0
         if fl_delta is not None and amt:
             share = abs(fl_delta) / abs(amt)
-            read += f" ({share:.0%} of the ask)" if share >= 0.05 else ""
+            read += f" ({share:.0%} of the ask)" if 0.2 <= share <= 5 else ""
         label = crk or flk or "—"
         xrows.append(
             f'<tr><th scope="row">{html.escape(sen)}</th>'
