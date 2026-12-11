@@ -19,7 +19,8 @@ source_video: https://www.youtube.com/watch?v=J-8Eyf5XKNQ
 The Senate took up House Bill No. 10858, the FY2027 General Appropriations Bill, on
 **second reading** and opened the **period of individual amendments** at 1:17 p.m.
 It closed at 4:29 p.m., the bill was approved on second reading the same evening,
-and third reading followed on 10 December 2026.
+and on **10 December 2026** the Senate passed it on third reading **16–1–1** —
+Alan Peter Cayetano against, Imee Marcos abstaining.
 
 - **Presiding:** Senate President **Sherwin "Win" Gatchalian** (NPC).
 - **Sponsor and defender of the committee report:** **JV Ejercito** (NPC), Chair,
@@ -103,9 +104,11 @@ kept with `amount_as_spoken` empty — the Senate was told to look at the upload
 documents. `amendments.csv` carries every row with its timestamp, verbatim quote,
 transcript block number and disposition.
 
-### 4.1 Lacson — 79 rows, the only fully-funded package
+### 4.1 Lacson — 80 rows, the only fully-funded package
 The recognised lead, and the only member who brought a source for his spending:
-**₱70.30B of reductions** against **₱85.86B of increases**, a net ask of ₱15.69B.
+**₱70.30B of reductions** against **₱85.86B of increases**, a net ask of ₱15.57B.
+His eight numbered reductions cross-foot to ₱70,299,500,000 against the
+₱70,296,000,000 he announced — a ₱3.5M difference inside a spoken figure.
 His package is the intellectual spine of the Senate version — cut politically
 exposed ayuda and lump sums, move the money to statutory and measurable programs:
 
@@ -198,12 +201,18 @@ social services ₱362.21M, NEA ₱3B for systems loss.
 3. **57 of 307 rows carry no amount**, either because the senator submitted a
    package without reading figures (Sotto, Lapid, Bong Go, Mark Villar's CICC line)
    or because the floor reading gave none.
-4. **"Accepted" is not the same as "funded."** The committee's formula —
+4. **Cross-checked against contemporaneous reporting.** The ₱70.296B reduction pool,
+   the ₱73B→₱94B PhilHealth subsidy, Villanueva's ₱4.205B TES and ₱1.157B merit
+   scholarships, the ₱290.705M DMW line and the K–Grade 2 feeding programme all
+   appear in the Journal News and Rappler accounts of the session. Where this
+   record goes further is attribution: the reporting names a handful of senators,
+   this register names nineteen.
+5. **"Accepted" is not the same as "funded."** The committee's formula —
    "considered … subject to available fiscal space" — was used for every member.
    Only the Lacson and Gatchalian reductions, the ₱19.8B PhilHealth line, the
    ₱2.23B feeding line and the ₱10.6B zero-balance reallocation can be tied to a
    named source on this record.
-5. **Who the money was for is still not in the document.** A project named by a
+6. **Who the money was for is still not in the document.** A project named by a
    senator is that senator's *proposal*; the same caveat as the House Locator
    applies in reverse here, and more strongly, because these projects have an
    identifiable sponsor.

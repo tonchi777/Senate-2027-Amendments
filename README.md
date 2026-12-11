@@ -92,8 +92,11 @@ read the audio:
 
 1. **The Senate's own uploaded amendments** — the Senate President undertook on the
    floor to publish every amendment organised by senator, linked to the DPWH, DA,
-   NIA and DepEd documents. When that lands, it is the authoritative source for the
-   57 rows that carry no amount, and for the figures the ASR mangles.
+   NIA and DepEd documents, and the Finance chair said the committee report itself
+   was already on the **Senate Budget Transparency Portal**. That upload is the
+   authoritative source for the 57 rows that carry no amount and for the figures
+   the ASR mangles. As of 10 December the Senate had not yet published its final
+   approved version.
 2. **The Senate Journal for Session No. 28**, which will carry the motions and the
    votes as text.
 3. **Join to `budget-2027-ocr`** — `Comparison/senate_cr131_*` holds the CR 131
