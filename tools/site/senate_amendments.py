@@ -217,6 +217,9 @@ third-reading annexes can even be tested against. Senator A.P. Cayetano's ₱1.8
 figure that cannot be right as read — a ₱1.8M line beside ₱1.9B lines is almost certainly ₱1.8B mangled
 by the transcription — so the register keeps it as spoken and says so, rather than repairing it into a
 number nobody said.</p>
+<p>The <a href="/budget-2027/senators-dpwh-lump-sums.html">fact sheet on the senators' DPWH lump
+sums</a> sets these figures against the ₱56.94B of DPWH projects the Senate added on the floor, and
+follows those projects to the districts that received them.</p>
 
 <h3 id="infra-nofig">Spoken on the floor, no figure given</h3>
 <p>Six more senators put infrastructure amendments on the table and read no amount at all. Their lists
@@ -351,6 +354,18 @@ This page is every one of them — the amount as it was spoken, the agency it wa
 senator whose amendment it was — because in the House the amendments were institutional and
 nobody's name was attached, and here every peso has one.</p>
 
+<h2 id="senators">By senator</h2>
+<p class="sub">Each name opens that senator's own page — every amendment, the verbatim words, and a link
+to the moment on the livestream. The arrow in the last column filters <a href="#reg">the register</a> at the foot of the page instead.
+Amounts are as spoken on the floor (see the note below), and exclude each senator's announced package total, so itemised lines are not counted twice.</p>
+<table class="t">
+<thead><tr><th>Senator</th><th class="n">Amendments</th><th class="n">Increases</th>
+<th class="n">Reductions</th><th class="n">Net ask</th><th class="n">Filter</th></tr></thead>
+<tbody>{''.join(srows)}</tbody></table>
+<p class="caveat">{n_no_amt} rows carry no amount — {n_no_amt - 1} amendments submitted in writing and
+read for the record, plus the single row kept for Senator Estrada, whose amendments were not entertained.
+Four senators never named a figure at all: Sotto, Lapid, Go and Estrada.</p>
+
 <div class="note"><p><b>Read the amounts here differently from every other page on this site.</b>
 The other pages read numbers out of the budget documents and hold them to the printed totals. This one
 transcribes what senators <em>said</em> in a four-and-a-half-hour session, so its figures are as spoken,
@@ -477,18 +492,6 @@ the floor would be organised that way), or the DPWH request letters behind each 
 those exists, the honest state of the art is the table above: a senator, an agency, an amount, and no
 project list. <a href="/budget-2027/who-inserted-what.html">Find any project and who inserted it</a>
 still does the project-level reading from the documents.</p>
-
-<h2 id="senators">By senator</h2>
-<p class="sub">Each name opens that senator's own page — every amendment, the verbatim words, and a link
-to the moment on the livestream. The arrow in the last column filters the register below instead.
-Amounts exclude each senator's announced package total, so itemised lines are not counted twice.</p>
-<table class="t">
-<thead><tr><th>Senator</th><th class="n">Amendments</th><th class="n">Increases</th>
-<th class="n">Reductions</th><th class="n">Net ask</th><th class="n">Filter</th></tr></thead>
-<tbody>{''.join(srows)}</tbody></table>
-<p class="caveat">{n_no_amt} rows carry no amount — {n_no_amt - 1} amendments submitted in writing and
-read for the record, plus the single row kept for Senator Estrada, whose amendments were not entertained.
-Four senators never named a figure at all: Sotto, Lapid, Go and Estrada.</p>
 
 <h2 id="reg">The register</h2>
 <div class="finder">
