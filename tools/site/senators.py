@@ -194,8 +194,9 @@ def main():
             who = (pt.get("artist") or pt.get("credit") or "").strip()
             credit = f"{html.escape(who)} · {html.escape(lic)}" if who else html.escape(lic)
             src_link = pt.get("page") or pt.get("source") or ""
-            cap = (f'<a href="{html.escape(src_link)}" target="_blank" rel="noopener">Wikimedia Commons</a>'
-                   if src_link else "Wikimedia Commons")
+            via = pt.get("via") or "Wikimedia Commons"
+            cap = (f'<a href="{html.escape(src_link)}" target="_blank" rel="noopener">{html.escape(via)}</a>'
+                   if src_link else html.escape(via))
             portrait_html = (f'<figure class="portrait"><img src="img/{pt["file"]}" '
                              f'alt="Portrait of {html.escape(s)}" width="190">'
                              f'<figcaption>{credit} · via {cap}</figcaption></figure>')
@@ -276,9 +277,8 @@ link to the moment on the livestream.</p>
 <th class="n">Agencies</th><th class="n">Increases</th><th class="n">Cuts</th><th class="n">Net ask</th></tr></thead>
 <tbody>{''.join(roster)}</tbody></table>
 <p class="mut">Net ask is each senator's increases less cuts, excluding announced package totals so that
-itemised lines are not counted twice. Portraits are the official photographs, taken from
-<a href="https://commons.wikimedia.org/">Wikimedia Commons</a> and credited on each senator's page \u2014 the
-Senate website refuses automated downloads, so Commons is the reachable copy of the same images. Three senators \u2014 Sotto, Lapid and Go \u2014 read no figure at
+itemised lines are not counted twice. Portraits are the official photographs from
+<a href="https://www.senate.gov.ph/senators/" target="_blank" rel="noopener">the Senate of the Philippines</a>. Three senators \u2014 Sotto, Lapid and Go \u2014 read no figure at
 all; Estrada's amendments were not entertained. Background:
 <a href="../senate-amendments-2026.html">the floor page</a>.</p>
 </main>
