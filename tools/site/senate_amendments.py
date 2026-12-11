@@ -17,6 +17,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from slugs import slug  # noqa: E402
+from places import INFRA_NOFIG  # noqa: E402
 
 BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DEFAULT_DEPTS = os.path.expanduser(
@@ -267,6 +268,14 @@ floor insertions, which is why neither appears in the ₱{lump_dpwh/1e9:.2f}B of
     counts = {}
     for r in rows:
         counts[r["senator"]] = counts.get(r["senator"], 0) + 1
+    nofig_infra = {r["senator"] for r in rows if r["id"] in INFRA_NOFIG}
+
+    def infra_mark(name):
+        if name in nofig_infra:
+            return ('<span title="Infrastructure asked for with no figure read; '
+                    'not in the totals">✓</span>')
+        return ""
+
     srows = []
     for name in sorted(counts, key=lambda n: -int(smap.get(n, {}).get("net_php") or 0)):
         s = smap.get(name)
@@ -282,6 +291,7 @@ floor insertions, which is why neither appears in the ₱{lump_dpwh/1e9:.2f}B of
             f'<td class="n pos">{i_txt}</td>'
             f'<td class="n neg">{c_txt}</td>'
             f'<td class="n">{n_txt}</td>'
+            f'<td class="c">{infra_mark(name)}</td>'
             f'<td class="n"><a href="#reg" data-find="{html.escape(name, True)}" '
             f'title="Filter the register below to this senator">{ARROW}</a></td></tr>')
 
@@ -360,11 +370,19 @@ to the moment on the livestream. The arrow in the last column filters <a href="#
 Amounts are as spoken on the floor (see the note below), and exclude each senator's announced package total, so itemised lines are not counted twice.</p>
 <table class="t">
 <thead><tr><th>Senator</th><th class="n">Amendments</th><th class="n">Increases</th>
-<th class="n">Reductions</th><th class="n">Net ask</th><th class="n">Filter</th></tr></thead>
+<th class="n">Reductions</th><th class="n">Net ask</th><th class="c">Infrastructure, no figure read</th><th class="n">Filter</th></tr></thead>
 <tbody>{''.join(srows)}</tbody></table>
 <p class="caveat">{n_no_amt} rows carry no amount — {n_no_amt - 1} amendments submitted in writing and
 read for the record, plus the single row kept for Senator Estrada, whose amendments were not entertained.
 Four senators never named a figure at all: Sotto, Lapid, Go and Estrada.</p>
+<p class="caveat"><b>The totals count only amounts spoken on the floor.</b> A ✓ marks the six senators
+who also put in infrastructure amendments with no figure read; those went to the Finance Committee in
+writing, so these totals understate their asks. Migz Zubiri's ₱1.0B, for one, leaves out his package
+for “various priority infrastructure and local community projects in Region 10 and Bukidnon”. Where a
+senator named a place for infrastructure, that senator's page shows what the Senate's annexes put there — see
+<a href="senators/zubiri-migz.html">Zubiri</a> and <a href="senators/tulfo-raffy.html">Raffy Tulfo</a> —
+and <a href="/budget-2027/senators-dpwh-lump-sums.html">the fact sheet</a> follows all the floor's DPWH
+insertions to the districts that received them.</p>
 
 <div class="note"><p><b>Read the amounts here differently from every other page on this site.</b>
 The other pages read numbers out of the budget documents and hold them to the printed totals. This one
@@ -591,6 +609,7 @@ run();
 .t .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .t .nw{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
 .t .mut{color:var(--muted);font-size:13px}
+.t .c{text-align:center}
 .t .pos{color:var(--pos)}.t .neg{color:var(--neg)}
 .t a{text-decoration:none;font-weight:600}
 #regbody tr{cursor:help}

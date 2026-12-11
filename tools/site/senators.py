@@ -25,6 +25,7 @@ import sys
 BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(BASE, "tools", "site"))
 from slugs import slug  # noqa: E402
+import places  # noqa: E402
 
 VIDEO = "https://www.youtube.com/watch?v=J-8Eyf5XKNQ"
 POS = {"increase", "restore", "realign"}
@@ -56,6 +57,12 @@ EXTRA_CSS = """
 <style>
 .t{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0 6px;display:block;overflow-x:auto}
 .t td.q{min-width:230px}
+.pl{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 4px}
+.pl th,.pl td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+.pl thead th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700}
+.pl .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pl td.sub{padding-left:22px;color:var(--ink2)}
+.c{text-align:center}
 .t td.mut{min-width:150px}
 .t td:nth-child(3){min-width:150px}
 .t th,.t td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--rule);vertical-align:top}
@@ -107,7 +114,58 @@ def main():
     ap.add_argument("--url", default="/budget-2027/senators/")
     ap.add_argument("--portraits", default=os.path.join(BASE, "data", "portraits.json"),
                     help="manifest written by tools/fetch_portraits.py")
+    ap.add_argument("--data", default=places.DATA,
+                    help="the site's budget-2027/data folder (senate_3rd_project_districts.csv, "
+                         "district_infra_2027_districts.csv)")
     a = ap.parse_args()
+    floor, dist = places.load_floor(a.data)
+    floor_n, floor_tot = places.all_floor_total(floor)
+    nofig_infra = {r["senator"] for r in load(a.register) if r["id"] in places.INFRA_NOFIG}
+
+    def rep_name(d):
+        last, _, first = dist[d][1].partition(", ")
+        return f"{first} {last}".strip() if first else last
+
+    def places_box(s, rs):
+        named = places.PLACES.get(s)
+        if not named:
+            return ""
+        byid = {r["id"]: r for r in rs}
+        trs = []
+        for kind, value, label, ids in named:
+            missing = [i for i in ids if i not in byid]
+            if missing:
+                sys.exit(f"{s}: place rows {missing} are not this senator's")
+            read = sum(int(byid[i]["amount_php"] or 0) for i in ids)
+            n, tot, by = places.place_totals(kind, value, floor, dist)
+            if not n:
+                sys.exit(f"{s}: no floor DPWH insertions located in {value}")
+            trs.append(f'<tr><th scope="row">{html.escape(label)}</th>'
+                       f'<td class="n">{peso(read) if read else "none read"}</td>'
+                       f'<td class="n">{n:,}</td><td class="n"><b>{peso(tot)}</b></td></tr>')
+            top = sorted(by.items(), key=lambda kv: -kv[1][1])[:3 if kind == "province" else 2]
+            if kind == "region" and any(k == "province" for k, *_ in named):
+                top = []      # the province named inside it lists the districts
+            for d, (dn, dt) in top:
+                rel = places.RELATED.get(d)
+                rel = f", {html.escape(rel)}" if rel else ""
+                trs.append(f'<tr><td class="sub">{html.escape(d.title().replace("(", "").replace(")", ""))} '
+                           f'· Rep. {html.escape(rep_name(d))}{rel}</td><td></td>'
+                           f'<td class="n">{dn:,}</td><td class="n">{peso(dt)}</td></tr>')
+        return f"""<div class="note"><p><b>What the Senate's annexes put in the places {html.escape(s)} named.</b>
+On the floor this senator asked for infrastructure in the places below. The table shows the DPWH projects the
+Senate inserted at the floor stage that are located there — {peso(floor_tot)} in {floor_n:,} projects
+nationwide — with the districts that received the most.</p>
+<table class="pl">
+<thead><tr><th>Place named</th><th class="n">Amount read</th><th class="n">Floor DPWH projects</th>
+<th class="n">₱</th></tr></thead>
+<tbody>{''.join(trs)}</tbody></table>
+<p class="mut">This is where the projects went, not proof of who proposed them: the Senate's annexes name no
+proponents, and other senators' amendments may have gone to the same places. Projects are placed in
+legislative districts from the annexes' own text; see
+<a href="/budget-2027/senators-dpwh-lump-sums.html">the fact sheet on the senators' DPWH lump sums</a> and
+<a href="/budget-2027/who-inserted-what.html">Who Inserted What</a>.</p></div>
+"""
 
     rows = load(a.register)
     summ = {r["senator"]: r for r in load(a.summary)}
@@ -145,12 +203,15 @@ def main():
         pt = portraits.get(s) or {}
         thumb = (f'<img src="img/{pt["file"]}" alt="" loading="lazy" width="34" height="34">'
                  if pt.get("file") else "")
+        mark = ('<span title="Infrastructure asked for with no figure read">✓</span>'
+                if s in nofig_infra else "")
         roster.append(
             f'<tr><td>{thumb}<a href="{sl[s]}.html">{html.escape(s)}</a></td>'
             f'<td class="n">{len(rs)}</td><td class="n">{n_amt}</td>'
             f'<td class="n">{len(ags)}</td>'
             f'<td class="n">{peso(inc)}</td><td class="n">{peso(cut) if cut else DASH}</td>'
-            f'<td class="n"><b>{peso(inc - cut) if (inc or cut) else DASH}</b></td></tr>')
+            f'<td class="n"><b>{peso(inc - cut) if (inc or cut) else DASH}</b></td>'
+            f'<td class="c">{mark}</td></tr>')
 
         trows = []
         for r in rs:
@@ -188,6 +249,11 @@ def main():
                     'amendments were submitted in writing and read for the record; nothing in the '
                     'transcript sizes them.</p></div>')
 
+        if n_amt and s in nofig_infra:
+            note += ('<div class="note"><p><b>The totals above leave out an infrastructure ask.</b> This '
+                     'senator also put in infrastructure amendments with no figure read on the floor; they '
+                     'went to the Finance Committee in writing, and nothing in the transcript sizes them. '
+                     'The row is in the table below with no amount.</p></div>')
         pt = portraits.get(s) or {}
         if pt.get("file"):
             lic = pt.get("license") or "see source"
@@ -223,6 +289,7 @@ House Bill No. 10858, as spoken, each one linked to the moment on the livestream
   <div><b>{peso(inc - cut) if (inc or cut) else DASH}</b><span>net ask</span></div>
 </div>
 {note}
+{places_box(s, rs)}
 <table class="t">
 <thead><tr><th>Read at</th><th>Agency</th><th>Item</th><th>Action</th><th class="n">Amount</th>
 <th>What was said</th><th>Disposition</th></tr></thead>
@@ -274,10 +341,12 @@ so that itemised lines are not counted twice. Timestamps open
 link to the moment on the livestream.</p>
 <table class="rost">
 <thead><tr><th>Senator</th><th class="n">Amendments</th><th class="n">With an amount</th>
-<th class="n">Agencies</th><th class="n">Increases</th><th class="n">Cuts</th><th class="n">Net ask</th></tr></thead>
+<th class="n">Agencies</th><th class="n">Increases</th><th class="n">Cuts</th><th class="n">Net ask</th><th class="c">Infrastructure, no figure read</th></tr></thead>
 <tbody>{''.join(roster)}</tbody></table>
 <p class="mut">Net ask is each senator's increases less cuts, excluding announced package totals so that
-itemised lines are not counted twice. Portraits are the official photographs from
+itemised lines are not counted twice. The totals count only amounts spoken on the floor: a ✓ marks
+the six senators who also put in infrastructure amendments with no figure read, so their totals understate
+their asks. Portraits are the official photographs from
 <a href="https://www.senate.gov.ph/senators/" target="_blank" rel="noopener">the Senate of the Philippines</a>. Three senators \u2014 Sotto, Lapid and Go \u2014 read no figure at
 all; Estrada's amendments were not entertained. Background:
 <a href="../senate-amendments-2026.html">the floor page</a>.</p>
