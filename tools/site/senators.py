@@ -75,6 +75,13 @@ EXTRA_CSS = """
 .rost td.n,.rost th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rost tbody tr:hover{background:var(--soft)}
 .rost a{text-decoration:none;font-weight:600}
+.rost img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 18%;
+ vertical-align:middle;margin-right:9px;border:1px solid var(--rule);background:var(--soft)}
+.portrait{float:right;margin:0 0 14px 22px;max-width:190px}
+.portrait img{width:190px;border-radius:10px;border:1px solid var(--rule);display:block;background:var(--soft)}
+.portrait figcaption{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.4}
+.portrait figcaption a{font-weight:500}
+@media (max-width:620px){.portrait{float:none;margin:0 0 16px}}
 .pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:26px 0 0;
  border-top:1px solid var(--rule);padding-top:14px;font-size:14px}
 .pager a{text-decoration:none;font-weight:600}
@@ -98,11 +105,17 @@ def main():
     ap.add_argument("--shell", default=os.path.join(BASE, "tools", "site", "shell.html"))
     ap.add_argument("--out", default=os.path.join(BASE, "site", "senators"))
     ap.add_argument("--url", default="/budget-2027/senators/")
+    ap.add_argument("--portraits", default=os.path.join(BASE, "data", "portraits.json"),
+                    help="manifest written by tools/fetch_portraits.py")
     a = ap.parse_args()
 
     rows = load(a.register)
     summ = {r["senator"]: r for r in load(a.summary)}
     shell = open(a.shell, encoding="utf-8").read()
+    try:
+        portraits = json.load(open(a.portraits, encoding="utf-8"))
+    except (OSError, ValueError):
+        portraits = {}
     os.makedirs(a.out, exist_ok=True)
 
     by = collections.OrderedDict()
@@ -129,8 +142,11 @@ def main():
         cut = int(sm.get("gross_cut_php") or 0)
         n_amt = sum(1 for r in rs if int(r["amount_php"] or 0) > 0)
         ags = collections.Counter(r["agency"] for r in rs)
+        pt = portraits.get(s) or {}
+        thumb = (f'<img src="img/{pt["file"]}" alt="" loading="lazy" width="34" height="34">'
+                 if pt.get("file") else "")
         roster.append(
-            f'<tr><td><a href="{sl[s]}.html">{html.escape(s)}</a></td>'
+            f'<tr><td>{thumb}<a href="{sl[s]}.html">{html.escape(s)}</a></td>'
             f'<td class="n">{len(rs)}</td><td class="n">{n_amt}</td>'
             f'<td class="n">{len(ags)}</td>'
             f'<td class="n">{peso(inc)}</td><td class="n">{peso(cut) if cut else DASH}</td>'
@@ -172,6 +188,20 @@ def main():
                     'amendments were submitted in writing and read for the record; nothing in the '
                     'transcript sizes them.</p></div>')
 
+        pt = portraits.get(s) or {}
+        if pt.get("file"):
+            lic = pt.get("license") or "see source"
+            who = (pt.get("artist") or pt.get("credit") or "").strip()
+            credit = f"{html.escape(who)} · {html.escape(lic)}" if who else html.escape(lic)
+            src_link = pt.get("page") or pt.get("source") or ""
+            cap = (f'<a href="{html.escape(src_link)}" target="_blank" rel="noopener">Wikimedia Commons</a>'
+                   if src_link else "Wikimedia Commons")
+            portrait_html = (f'<figure class="portrait"><img src="img/{pt["file"]}" '
+                             f'alt="Portrait of {html.escape(s)}" width="190">'
+                             f'<figcaption>{credit} · via {cap}</figcaption></figure>')
+        else:
+            portrait_html = ""
+
         body = f"""<body>
 <div class="top"><div class="in">
   <a href="/budget-2027/"><img src="/fist6.png" alt="">FY2027 Budget</a>
@@ -180,6 +210,7 @@ def main():
 <main class="doc">
 <p class="kicker">Senate \u00b7 7 December 2026 \u00b7 Session No. 28</p>
 <h1>{html.escape(s)}</h1>
+{portrait_html}
 <p class="lede">The{" " if len(rs) > 1 else " "}amendment{"" if len(rs) == 1 else "s"} {html.escape(s)} put on the record during the period of amendments on
 House Bill No. 10858, as spoken, each one linked to the moment on the livestream.</p>
 <div class="stats">
@@ -212,7 +243,15 @@ so that itemised lines are not counted twice. Timestamps open
         desc = (f'Every amendment {s} put on the record during the FY2027 budget period of '
                 f'amendments, with the verbatim words and a link to the livestream.')
         head = shell.replace("{{TITLE}}", html.escape(title)).replace("{{DESC}}", html.escape(desc))
-        out = head.replace("</head>", EXTRA_CSS + "</head>") + body
+        og = [f'<meta property="og:type" content="article">',
+              f'<meta property="og:title" content="{html.escape(title)}">',
+              f'<meta property="og:description" content="{html.escape(desc)}">',
+              f'<meta property="og:url" content="https://laging.pasulong.cc{a.url}{sl[s]}.html">',
+              f'<meta name="twitter:card" content="summary">']
+        if pt.get("file"):
+            og.append('<meta property="og:image" content="https://laging.pasulong.cc'
+                      f'{a.url}img/{pt["file"]}">')
+        out = head.replace("</head>", EXTRA_CSS + "\n" + "\n".join(og) + "\n</head>") + body
         path = os.path.join(a.out, sl[s] + ".html")
         open(path, "w", encoding="utf-8").write(out)
         pages.append(path)
@@ -237,7 +276,9 @@ link to the moment on the livestream.</p>
 <th class="n">Agencies</th><th class="n">Increases</th><th class="n">Cuts</th><th class="n">Net ask</th></tr></thead>
 <tbody>{''.join(roster)}</tbody></table>
 <p class="mut">Net ask is each senator's increases less cuts, excluding announced package totals so that
-itemised lines are not counted twice. Three senators \u2014 Sotto, Lapid and Go \u2014 read no figure at
+itemised lines are not counted twice. Portraits are the official photographs, taken from
+<a href="https://commons.wikimedia.org/">Wikimedia Commons</a> and credited on each senator's page \u2014 the
+Senate website refuses automated downloads, so Commons is the reachable copy of the same images. Three senators \u2014 Sotto, Lapid and Go \u2014 read no figure at
 all; Estrada's amendments were not entertained. Background:
 <a href="../senate-amendments-2026.html">the floor page</a>.</p>
 </main>
