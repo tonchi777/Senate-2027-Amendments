@@ -7,7 +7,9 @@ The register counts only amounts spoken on the floor. Six senators put
 infrastructure amendments in with no figure read, so their totals understate
 their asks; the tables mark them. Two senators named places for infrastructure:
 Zubiri (Region 10 and Bukidnon, row 102) and Raffy Tulfo (Regions I, II and IV-A,
-rows 271-273). For those places the senator pages show what the third-reading
+rows 271-273). HOME adds, for seven senators, the home base the office confirmed
+(Valenzuela, Sorsogon, Taguig and Pateros, Bulacan, Pampanga, Camarines Norte):
+places not named on the floor, read the same way. For those places the senator pages show what the third-reading
 annexes put there: the Senate's DPWH projects inserted at the floor stage and
 located in the place's legislative districts. That is where the projects went,
 not who proposed them; the annexes name no proponents.
@@ -38,9 +40,33 @@ PLACES = {
     ],
 }
 
-# relationships stated beside a district, confirmed by the office
+# senator -> home base: places the senator did NOT name on the floor, but where the
+# office confirmed (12 Dec 2026) the senator's political base is. Each entry is
+# (province or city as the district table spells it, label, register rows of DPWH
+# money or infrastructure asks read anywhere). Zubiri's home base, Bukidnon, is a
+# place he named, so it stays in PLACES.
+HOME = {
+    'Sherwin "Win" Gatchalian': [("VALENZUELA CITY", "Valenzuela City", ["96", "97", "98"])],
+    "Chiz Escudero": [("SORSOGON", "Sorsogon", ["229"])],
+    "Alan Peter Cayetano": [("TAGUIG CITY", "Taguig City and Pateros", ["304"])],
+    "Pia Cayetano": [("TAGUIG CITY", "Taguig City and Pateros", [])],
+    "Joel Villanueva": [("BULACAN", "Bulacan", [])],
+    "Lito Lapid": [("PAMPANGA", "Pampanga", ["222"])],
+    "Robin Padilla": [("CAMARINES NORTE", "Camarines Norte", [])],
+}
+
+# a sentence put before the caveat in a senator's home-base box
+HOME_NOTE = {
+    "Alan Peter Cayetano": "The amount read is as spoken, “1.8 million”; it is probably ₱1.8 billion, "
+                           "but that is not confirmed. ",
+    "Lito Lapid": "The infrastructure package was read for the record by the Finance chair, with no figure. ",
+}
+
+# relationships stated beside a district on one senator's page, confirmed by the office
 RELATED = {
-    "BUKIDNON (THIRD DISTRICT)": "the senator's wife",
+    ("Migz Zubiri", "BUKIDNON (THIRD DISTRICT)"): "the senator's wife",
+    ('Sherwin "Win" Gatchalian', "VALENZUELA CITY (FIRST DISTRICT)"): "the senator's brother",
+    ("Chiz Escudero", "SORSOGON (FIRST DISTRICT)"): "the senator's sister",
 }
 
 

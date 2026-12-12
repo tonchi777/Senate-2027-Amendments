@@ -123,8 +123,15 @@ def main():
     nofig_infra = {r["senator"] for r in load(a.register) if r["id"] in places.INFRA_NOFIG}
 
     def rep_name(d):
+        # "Fortes, Manuel "Wowo" Jr. L." -> "Manuel "Wowo" L. Fortes Jr."; titles (M.D., Atty.) dropped
         last, _, first = dist[d][1].partition(", ")
-        return f"{first} {last}".strip() if first else last
+        if not first:
+            return last
+        first = first.replace(", M.D.", "").replace("Atty. ", "")
+        toks = first.split()
+        suf = [t for t in toks if t.rstrip(".,") in ("Jr", "Sr", "II", "III", "IV")]
+        rest = [t for t in toks if t not in suf]
+        return " ".join(rest + [last] + suf)
 
     def places_box(s, rs):
         named = places.PLACES.get(s)
@@ -147,7 +154,7 @@ def main():
             if kind == "region" and any(k == "province" for k, *_ in named):
                 top = []      # the province named inside it lists the districts
             for d, (dn, dt) in top:
-                rel = places.RELATED.get(d)
+                rel = places.RELATED.get((s, d))
                 rel = f", {html.escape(rel)}" if rel else ""
                 trs.append(f'<tr><td class="sub">{html.escape(d.title().replace("(", "").replace(")", ""))} '
                            f'· Rep. {html.escape(rep_name(d))}{rel}</td><td></td>'
@@ -163,6 +170,50 @@ nationwide — with the districts that received the most.</p>
 <p class="mut">This is where the projects went, not proof of who proposed them: the Senate's annexes name no
 proponents, and other senators' amendments may have gone to the same places. Projects are placed in
 legislative districts from the annexes' own text; see
+<a href="/budget-2027/senators-dpwh-lump-sums.html">the fact sheet on the senators' DPWH lump sums</a> and
+<a href="/budget-2027/who-inserted-what.html">Who Inserted What</a>.</p></div>
+"""
+
+    def home_box(s, rs):
+        homes = places.HOME.get(s)
+        if not homes:
+            return ""
+        byid = {r["id"]: r for r in rs}
+        trs = []
+        for value, label, ids in homes:
+            missing = [i for i in ids if i not in byid]
+            if missing:
+                sys.exit(f"{s}: home-base rows {missing} are not this senator's")
+            read = sum(int(byid[i]["amount_php"] or 0) for i in ids)
+            n, tot, by = places.place_totals("province", value, floor, dist)
+            if not n:
+                sys.exit(f"{s}: no floor DPWH insertions located in {value}")
+            trs.append(f'<tr><th scope="row">{html.escape(label)}</th>'
+                       f'<td class="n">{peso(read) if read else "none read"}</td>'
+                       f'<td class="n">{n:,}</td><td class="n"><b>{peso(tot)}</b></td></tr>')
+            for d, (dn, dt) in sorted(by.items(), key=lambda kv: -kv[1][1]):
+                rel = places.RELATED.get((s, d))
+                rel = f", {html.escape(rel)}" if rel else ""
+                trs.append(f'<tr><td class="sub">{html.escape(d.title().replace("(", "").replace(")", ""))} '
+                           f'· Rep. {html.escape(rep_name(d))}{rel}</td><td></td>'
+                           f'<td class="n">{dn:,}</td><td class="n">{peso(dt)}</td></tr>')
+        shared = [o for o, h in places.HOME.items() if o != s and {v for v, *_ in h} & {v for v, *_ in homes}]
+        also = (f" The same projects are shown on {' and '.join(html.escape(o) + chr(39) + 's' for o in shared)} page, "
+                f"which shares this home base." if shared else "")
+        extra = places.HOME_NOTE.get(s, "")
+        return f"""<div class="note"><p><b>What the Senate's annexes put in {html.escape(s)}'s home base.</b>
+This senator did not name these places on the floor. The table shows the DPWH projects the Senate inserted
+at the floor stage that are located in the senator's home base — out of {peso(floor_tot)} in {floor_n:,}
+projects nationwide — beside any DPWH or infrastructure amount the senator read on the floor, which was not
+tied to a place.{also}</p>
+<table class="pl">
+<thead><tr><th>Home base</th><th class="n">DPWH amount read</th><th class="n">Floor DPWH projects</th>
+<th class="n">₱</th></tr></thead>
+<tbody>{''.join(trs)}</tbody></table>
+<p class="mut">{extra}This is where the projects went, not proof of who proposed them: the Senate's annexes
+name no proponents, and the projects may have come from other senators, from DPWH's own ₱44.151 billion
+proposal read into the record by the Finance chair, or from the district's representative. Projects are
+placed in legislative districts from the annexes' own text; see
 <a href="/budget-2027/senators-dpwh-lump-sums.html">the fact sheet on the senators' DPWH lump sums</a> and
 <a href="/budget-2027/who-inserted-what.html">Who Inserted What</a>.</p></div>
 """
@@ -290,6 +341,7 @@ House Bill No. 10858, as spoken, each one linked to the moment on the livestream
 </div>
 {note}
 {places_box(s, rs)}
+{home_box(s, rs)}
 <table class="t">
 <thead><tr><th>Read at</th><th>Agency</th><th>Item</th><th>Action</th><th class="n">Amount</th>
 <th>What was said</th><th>Disposition</th></tr></thead>
