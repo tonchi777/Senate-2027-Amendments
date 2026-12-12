@@ -57,8 +57,8 @@ HOME = {
 
 # a sentence put before the caveat in a senator's home-base box
 HOME_NOTE = {
-    "Alan Peter Cayetano": "The amount read is as spoken, “1.8 million”; it is probably ₱1.8 billion, "
-                           "but that is not confirmed. ",
+    "Alan Peter Cayetano": "The amount read was misspoken on the floor as “1.8 million”; it is counted "
+                           "as ₱1.8 billion. ",
     "Lito Lapid": "The infrastructure package was read for the record by the Finance chair, with no figure. ",
 }
 

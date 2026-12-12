@@ -31,7 +31,7 @@ VIDEO = "https://www.youtube.com/watch?v=J-8Eyf5XKNQ"
 TITLE = "The Senate's 307 floor amendments, tied to the senator who proposed each one"
 DESC = ("Every individual amendment to the FY2027 budget read into the record on 7 December 2026, "
         "with its senator, its amount as spoken, and the line it was meant to change: ₱70.30B of "
-        "reductions against ₱165.72B of increases, ₱86.62B of it with no identified source.")
+        "reductions against ₱167.52B of increases, ₱88.42B of it with no identified source.")
 
 # The floor asks this page sets
 # The floor asks this page sets against two printed documents: Committee Report 131
@@ -214,10 +214,10 @@ open the livestream at the moment the senator spoke.</p>
 <p class="caveat">Four of the eleven are Senator Gatchalian's, and his three DPWH lines are the only ones
 given a programme rather than a place. Senator Tulfo is the only one who broke his ask down
 geographically — Region II, Region IV-A, Region I — which is why his figures are the only ones the
-third-reading annexes can even be tested against. Senator A.P. Cayetano's ₱1.8M for DPWH is the one
-figure that cannot be right as read — a ₱1.8M line beside ₱1.9B lines is almost certainly ₱1.8B mangled
-by the transcription — so the register keeps it as spoken and says so, rather than repairing it into a
-number nobody said.</p>
+third-reading annexes can even be tested against. Senator A.P. Cayetano's DPWH line was misspoken on the
+floor as “1.8 million”; it is counted here as ₱1.8B. His other lines run ₱180M to ₱550M, and the
+DPWH projects the Senate added on the floor equal the DPWH lump sums read plus DPWH's own ₱44.151B
+proposal, to within ₱71M, only at ₱1.8B.</p>
 <p>The <a href="/budget-2027/senators-dpwh-lump-sums.html">fact sheet on the senators' DPWH lump
 sums</a> sets these figures against the ₱56.94B of DPWH projects the Senate added on the floor, and
 follows those projects to the districts that received them.</p>
@@ -380,7 +380,8 @@ who also put in infrastructure amendments with no figure read; those went to the
 writing, so these totals understate their asks. Migz Zubiri's ₱1.0B, for one, leaves out his package
 for “various priority infrastructure and local community projects in Region 10 and Bukidnon”. Where a
 senator named a place for infrastructure, that senator's page shows what the Senate's annexes put there — see
-<a href="senators/zubiri-migz.html">Zubiri</a> and <a href="senators/tulfo-raffy.html">Raffy Tulfo</a> —
+<a href="senators/zubiri-migz.html">Zubiri</a> and <a href="senators/tulfo-raffy.html">Raffy Tulfo</a>; seven
+more senators' pages show what went to their home bases —
 and <a href="/budget-2027/senators-dpwh-lump-sums.html">the fact sheet</a> follows all the floor's DPWH
 insertions to the districts that received them.</p>
 
@@ -388,7 +389,8 @@ insertions to the districts that received them.</p>
 The other pages read numbers out of the budget documents and hold them to the printed totals. This one
 transcribes what senators <em>said</em> in a four-and-a-half-hour session, so its figures are as spoken,
 not as printed, and one of them is visibly corrupted by the transcription (Senator Escudero's total comes
-out as “1.8 million. 574 billion” for what his itemised lines make ₱1.8574B). Where the page can name the
+out as “1.8 million. 574 billion” for what his itemised lines make ₱1.8574B, and Senator A.P.
+Cayetano's DPWH line was misspoken as “1.8 million” and is counted as ₱1.8B). Where the page can name the
 reading that repairs a figure it does so; where it cannot, the row says nothing rather than guessing.
 This page is the exception to the rule in <a href="methods.html#ai">section 7 of the methods page</a>.</p></div>
 
@@ -533,8 +535,8 @@ amendment period between 1:17 p.m. and 4:29 p.m.</li>
 transcript and writes nothing if one fails: {len(rows)} of {len(rows)} pass.</li>
 <li><strong>Amounts are as spoken.</strong> Where the transcript visibly corrupts a figure the row
 says so — Senator Escudero's total comes out as “1.8 million. 574 billion” for what the itemised
-lines make ₱1.8574B, and Senator Cayetano's infrastructure line is recorded as ₱1.8M as read,
-almost certainly ₱1.8B.</li>
+lines make ₱1.8574B, and Senator Cayetano's infrastructure line, misspoken as “1.8 million”, is
+counted as ₱1.8B.</li>
 <li><strong>Levels are not increments.</strong> Where a senator asked for a level rather than an
 increase — PhilHealth at ₱100B, zero-balance billing at ₱3B — the step over the stated baseline is
 what enters the totals, and the baseline is named in the CSV.</li>

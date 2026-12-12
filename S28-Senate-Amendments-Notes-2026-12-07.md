@@ -76,10 +76,10 @@ peso of the Senate's version can be tied to a person.
 | Lacson's reductions as itemised (8 lines) | 70,299,500,000 |
 | Gatchalian's red-flagged DPWH projects removed from CR 131 | 8,800,000,000 |
 | **Gross reductions and deletions identified** | **79,099,500,000** |
-| **Gross increases proposed by 19 senators** | **165,720,943,448** |
-| **Net asks with no identified source** | **86,621,443,448** |
+| **Gross increases proposed by 19 senators** | **167,519,143,448** |
+| **Net asks with no identified source** | **88,419,643,448** |
 
-The gap is the finding. **Senators proposed ₱165.7B of increases against ₱79.1B of
+The gap is the finding. **Senators proposed ₱167.5B of increases against ₱79.1B of
 identified cuts**, and the committee accepted most of the increases "subject to
 available fiscal space" without naming where the money would come from. The
 reductions that actually funded the session's priorities are Lacson's: AICS
@@ -156,7 +156,7 @@ social services ₱362.21M, NEA ₱3B for systems loss.
 | Imee Marcos | 8 | ₱3.01B | DPWH ₱2.606B, Kadiwa ₱50M, Young Farmers ₱100M, fire trucks ₱50M |
 | Raffy Tulfo | 4 | ₱2.30B | DPWH in Regions 1, 2 and IV-A only |
 | Chiz Escudero | 8 | ₱1.86B | COMELEC ₱55M, MinDA ₱322.4M, Sorsogon LGSF ₱300M, DPWH ₱980M |
-| Alan Peter Cayetano | 6 | ₱1.78B | education ₱180M, DOH ₱200M, DOLE ₱500M, DSWD ₱550M, LGSF ₱350M |
+| Alan Peter Cayetano | 6 | ₱3.58B | infrastructure ₱1.8B (spoken as "1.8 million"), education ₱180M, DOH ₱200M, DOLE ₱500M, DSWD ₱550M, LGSF ₱350M |
 | Loren Legarda | 6 | ₱1.20B | by sector, no project list on the floor |
 | Robin Padilla | 32 | ₱1.03B | the most granular package: NCIP ₱247.7M, NCMF ₱130M, film agencies ₱351.5M, 114 SUCs ₱1M each |
 | Migz Zubiri | 12 | ₱1.00B | Region 10/Bukidnon infrastructure, NCIP ₱110M, Bukidnon hospitals ₱350M |
@@ -196,7 +196,9 @@ social services ₱362.21M, NEA ₱3B for systems loss.
    text itself is a machine transcript, not the Journal.
 2. **The transcript is where the numbers are weakest.** Amounts are read aloud at
    speed in two languages; at least one figure is visibly corrupt ("1.8 million.
-   574 billion" for Escudero's ₱1.8574B total, which the itemised lines confirm).
+   574 billion" for Escudero's ₱1.8574B total, which the itemised lines confirm). A.P.
+   Cayetano's DPWH line was misspoken on the floor as "1.8 million"; the register
+   takes it as ₱1.8B (see the row's note).
    Rows flagged in the `note` column need the Senate's own uploaded document.
 3. **57 of 307 rows carry no amount**, either because the senator submitted a
    package without reading figures (Sotto, Lapid, Bong Go, Mark Villar's CICC line)
@@ -225,7 +227,7 @@ social services ₱362.21M, NEA ₱3B for systems loss.
 NEP (President, ₱4,494.08B programmed)
   └─ HGAB2 (House, BARSc institutional amendments) → HGAB3 (3rd reading, 3 Nov)
        └─ Senate CR 131 (28 Nov, ₱204.63B moved inside the total)
-            └─ THIS SESSION (7 Dec, ₱165.7B of individual amendments proposed)
+            └─ THIS SESSION (7 Dec, ₱167.5B of individual amendments proposed)
                  └─ Senate 3rd reading (10 Dec) → Bicam (from 10 Dec) → GAA
 ```
 
@@ -507,7 +509,7 @@ amounts). The tables below are generated from the CSV and are the same data.
 | 04:27:21 | DepEd | Education sector | increase | 180 million | ₱180.0M | submitted subject to available fiscal space |
 | 04:27:21 | DOH | Health | increase | 200 million | ₱200.0M | submitted subject to available fiscal space |
 | 04:27:21 | DOLE | Labor and employment | increase | 500 million | ₱500.0M | submitted subject to available fiscal space |
-| 04:27:21 | DPWH | Various infrastructure projects | increase | 1.8 million | ₱1.8M | submitted subject to available fiscal space |
+| 04:27:21 | DPWH | Various infrastructure projects | increase | 1.8 million | ₱1.800B | submitted subject to available fiscal space |
 | 04:27:21 | DSWD | Social welfare and development | increase | 550 million | ₱550.0M | submitted subject to available fiscal space |
 | 04:27:21 | LGSF | Local Government Support Fund | increase | 350 million | ₱350.0M | submitted subject to available fiscal space |
 

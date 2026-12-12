@@ -127,10 +127,10 @@ the agency's and the senator sponsors a package, not a road.
 
 ## The infrastructure lump sums
 
-Eleven figures were read aloud as lump sums over programmes, totalling **₱11.07B**
-(₱10.92B of it DPWH) — Gatchalian ₱250M/₱2.6B/₱280M plus ₱150M for the Kalayaan
+Eleven figures were read aloud as lump sums over programmes, totalling **₱12.87B**
+(₱12.72B of it DPWH) — Gatchalian ₱250M/₱2.6B/₱280M plus ₱150M for the Kalayaan
 Island Group, Escudero ₱980M, Imee Marcos ₱2.606B, Raffy Tulfo ₱900M/₱1B/₱400M by
-region, Ejercito ₱1.9B from LGU requests, A.P. Cayetano ₱1.8M as read. Six more
+region, Ejercito ₱1.9B from LGU requests, A.P. Cayetano ₱1.8B (misspoken on the floor as "1.8 million"). Six more
 senators put infrastructure amendments in with **no figure at all**. The floor page
 lists them all with the verbatim words and a link to that second of the livestream.
 
