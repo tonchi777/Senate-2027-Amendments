@@ -203,8 +203,9 @@ and from the sitemap.
    ASR mangles, and for the project-level attribution this repo cannot make.
 2. **The Senate Journal for Session No. 28**, which will carry the motions and the
    votes as text.
-3. **The Bicameral Conference Committee report**, which decides how much of this
-   survived; `budget-2027-ocr` has the OCR path for it.
+3. **The bicam's project lists.** The conference report was ratified on 23 December
+   2026 and `budget-2027-ocr` has read its totals (`analysis/bicam/`), but it carries
+   no DPWH project list, so how many of the floor insertions survived is not known.
 4. **Two senators without pages.** Ronald dela Rosa and Rodante Marcoleta filed no
    amendment, so they have no page in a register built from the floor record. Their
    portraits are already downloaded if pages are wanted for them.
